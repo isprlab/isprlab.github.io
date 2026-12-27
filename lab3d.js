@@ -22,7 +22,7 @@ const clamp=(x,a=0,b=1)=>min(b,max(a,x)),lerp=(a,b,k)=>a+(b-a)*k,ease=x=>{x=clam
 const V=(x=0,y=0,z=0)=>new T.Vector3(x,y,z);
 const canvas=$('#lab'),task=$('#task'),pins=$('#pins'),world=$('#world'),section=$('#quest');
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const names=['影像辨識|Vision','智慧製造|Manufacturing','訊號處理|Signals','物聯網|IoT'],tones=['#75eaff','#ffad62','#ffe27c','#8af5bf'];
+const names=['影像辨識|Vision','智慧製造|Manufacturing','訊號處理|Signals','邊雲協同|Edge–Cloud'],tones=['#75eaff','#ffad62','#ffe27c','#8af5bf'];
 
 /* ---------- 場景、材質、零件工具 ---------- */
 const renderer=new T.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});

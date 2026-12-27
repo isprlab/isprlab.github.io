@@ -165,7 +165,7 @@ function modeLabel(){
  all('#modes button').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.mode)===mode));
  $('#label').textContent=t(investigations[mode])+'   /   '+t('模擬示範|Simulation');
  $('#question').textContent=t(questions[mode]);
- $('#example').textContent=t(['影像辨識案例|Vision cases','智慧製造案例|Manufacturing cases','訊號分析案例|Signal cases','邊雲協同案例|Edge cases'][mode])+' ↗';
+ $('#example').textContent=t(['影像辨識案例|Vision cases','智慧製造案例|Manufacturing cases','訊號分析案例|Signal cases','邊雲協同案例|Edge–Cloud cases'][mode])+' ↗';
  $('#example').onclick=()=>field(mode);$('#readPaper').onclick=()=>paperAt(featured[mode]);$('#launch').onclick=()=>window.enterStation(mode);
  c.setAttribute('aria-label',t('抓住夾爪可以拖動手臂，拖曳其他地方或按方向鍵旋轉視角，Enter 操作目前模式|Drag the gripper to move the arm. Drag elsewhere or use arrows to rotate. Press Enter to run the selected demo.'));
  controls();dirty=true

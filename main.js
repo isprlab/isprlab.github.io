@@ -33,7 +33,7 @@ const topics=[
 const fields=[[4,5,11],[6,9],[10],[8,7]];
 const viewer=$('#detail');
 const investigations=[
-'影像辨識|Computer Vision','智慧製造|Smart Manufacturing','訊號處理|Signal Processing','邊緣運算與物聯網|Edge Computing & IoT'];
+'影像辨識|Computer Vision','智慧製造|Smart Manufacturing','訊號處理|Signal Processing','邊雲協同|Edge–Cloud Computing'];
 const questions=[
 '零件移動時，外圈和中心孔同時被追蹤。|The outer ring and center hole are tracked together as the part moves.',
 '手臂取料、搬運、待機，用電曲線各有不同的樣子。|Picking, moving and idling each leave a different shape in the power curve.',
