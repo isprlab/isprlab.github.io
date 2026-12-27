@@ -80,13 +80,19 @@ bevel(off(q,ax,.101),ax,r*.55,.048,rubber);cyl(off(q,ax,.129),ax,r*.31,.02,navy)
 bolts(off(q,ax,.104),ax,r*.597,8,r*.047);cyl(off(q,ax,.143),ax,r*.101,.02,steel,8)}}
 function cable(a,b,f,g,r){
 let prev=a;for(let i=1;i<=19;i++){let t=i/19,p=add(add(mul(a,(1-t)**3),mul(b,t**3)),add(mul(f,3*t*(1-t)**2),mul(g,3*t*t*(1-t)))),axis=sub(p,prev);cyl(mid(prev,p),axis,r,hypot(...axis)+.014,rubber,10);prev=p}}
-function model(phase){
+function pose(phase){
 const i=Math.floor(phase)%2,s=phase%1,p=pedestals[i],q=pedestals[1-i];
 const tween=(a,b)=>{let x=clamp((s-a)/(b-a));return x*x*(3-2*x)};
 const f=tween(.338,.688),arc=sin(PI*f);
 const x=p[0]+(q[0]-p[0])*f-.39*arc,y=p[1]+(q[1]-p[1])*f;
 const grip=tween(.147,.207)-tween(.798,.858);
 const lift=1.12*(1-tween(0,.147))+1.39*(tween(.21,.41)-tween(.63,.79))+1.12*tween(.86,1)+.14*arc;
+return {i,x,y,grip,lift,held:s>.207&&s<.835}
+}
+// free：使用者抓住夾爪時的手臂狀態，沒有抓住時照動作時間軸走
+let free=null,grabbed=false,tried=false,power=[];
+function model(phase){
+const {i,x,y,grip,lift,held}=free||pose(phase);
 const tool=[x,y,1.485+lift],a=off(base,Z,1.08),dir=unit([x-a[0],y,0]),n=cross(Z,dir),ax=sub(tool,a),r=hypot(...ax);
 // Solve the two joints in the plane of the turntable.
 const distance=(r*r+2.18**2-2.12**2)/(2*r);
@@ -123,7 +129,7 @@ bevel(off(point,Z,.074),Z,.636,.147,rubber,48);cyl(off(point,Z,.17),Z,.608,.047,
 bevel(off(point,Z,.273),Z,.603,.174,navy,48);cyl(off(point,Z,.365),Z,.526,.013,steel,48);
 cyl(off(point,Z,.379),Z,.506,.022,black,48);cyl(off(point,Z,.397),Z,.373,.017,index!==i?ice:teal,48);
 cyl(off(point,Z,.412),Z,.351,.019,navy,48);bolts(off(point,Z,.391),Z,.448,10,.024)});
-let part=[x,y,.426+((s>.207&&s<.835)?lift:0)];
+let part=held?[x,y,.426+lift]:free?[pedestals[i][0],pedestals[i][1],.426]:[x,y,.426];
 tracked=part;turn(part,Z,[[0,.221],[.037,.256],[.078,.254],[.094,.233,navy],[.15,.234,black],[.168,.254,steel],[.219,.25],[.235,.214]],silver);
 cyl(off(part,Z,.24),Z,.147,.018,teal);cyl(off(part,Z,.255),Z,.096,.027,black)
 }
@@ -161,11 +167,11 @@ function modeLabel(){
  $('#question').textContent=t(questions[mode]);
  $('#example').textContent=t(['影像辨識案例|Vision cases','智慧製造案例|Manufacturing cases','訊號分析案例|Signal cases','邊雲協同案例|Edge cases'][mode])+' ↗';
  $('#example').onclick=()=>field(mode);$('#readPaper').onclick=()=>paperAt(featured[mode]);$('#launch').onclick=()=>window.enterStation(mode);
- c.setAttribute('aria-label',t('拖曳或按方向鍵旋轉手臂，Enter 操作目前模式|Drag or use arrows to rotate. Press Enter to run the selected demo.'));
+ c.setAttribute('aria-label',t('抓住夾爪可以拖動手臂，拖曳其他地方或按方向鍵旋轉視角，Enter 操作目前模式|Drag the gripper to move the arm. Drag elsewhere or use arrows to rotate. Press Enter to run the selected demo.'));
  controls();dirty=true
 }
 function switchMode(m){
- mode=m;goal=null;switched=false;playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+ mode=m;goal=null;free=null;grabbed=false;power=[];switched=false;playing=!matchMedia("(prefers-reduced-motion: reduce)").matches;
  az=[-.94,-.52,.24,-.36][m];el=[.49,.315,.27,.6][m];zoom=[.92,1,.95,.88][m];
  phase=[.51,.28,.46,.38][m];range.value=phase*500;modeLabel()
 }
@@ -183,6 +189,7 @@ function overlay(){
  pen.fillStyle='#031429ed';pen.fillRect(x,y-11,len,22);pen.fillStyle=color;pen.fillText(msg,x+7,y+4)
  }
  const [x,y]=project(off(tracked,Z,.12)),origin=project(off(base,Z,1.1)),left=small?9:w*.08;
+ if(!tried||grabbed){const q=gripAt(),k=grabbed?.35:(performance.now()/1100)%1;pen.beginPath();pen.arc(q[0],q[1],scale*(.42+.3*k),0,TAU);pen.globalAlpha=grabbed?.7:1-k;pen.strokeStyle='#fff';pen.lineWidth=2;pen.stroke();pen.globalAlpha=1}
  if(mode===0){
  const r=scale*.395;
  pen.strokeStyle=col;pen.lineWidth=1.6;pen.strokeRect(x-r,y-r,2*r,2*r);
@@ -205,12 +212,13 @@ function overlay(){
  pen.fillStyle='#041628bc';pen.fillRect(gx,gy,gw,gh)
  for(let k=1;k<4;k++)dash([gx,gy+gh*k/4],[gx+gw,gy+gh*k/4],'#8ac8ff33')
  const state=u=>u<.07||u>.96?'IDLE':u<.23?'PICK':u<.7?'MOVE':'PLACE'
- let prev;
- for(let j=0;j<gw;j++){
+ let prev;const live=free&&!sig;
+ if(live)power.forEach((v,j)=>{const cur=[gx+j*gw/150,gy+gh*(1-v)];if(prev)dash(prev,cur,col,1.5);prev=cur});
+ else for(let j=0;j<gw;j++){
  const u=(s+j/(Math.ceil(gw)-1)+1)%1,amp=sig?.5+sin(u*125)*.105+sin(u*68)*.044+(switched&&Math.abs(j/gw-.64)<.04?.33*sin(j*.9):0):({IDLE:.14,PICK:.43,MOVE:.77,PLACE:.5}[state(u)]+.032*sin(u*89));
  const cur=[gx+j,gy+gh*(1-amp)];if(prev)dash(prev,cur,col,1.5);prev=cur
  }
- tag(gx,gy-12,sig?(switched?'VIB · SPIKE':'VIB · NORMAL'):'POWER · '+state(s));
+ tag(gx,gy-12,sig?(switched?'VIB · SPIKE':'VIB · NORMAL'):'POWER · '+(live?(free.held?(free.v>.25?'CARRY':'HOLD'):free.v>.25?'MOVE':'IDLE'):state(s)));
  if(sig){
  const k=switched?1.7:1;
  for(let n=0;n<3;n++){let size=(s*4+n/3)%1;pen.globalAlpha=1-size;pen.beginPath();pen.arc(origin[0],origin[1],scale*(.4+.47*k*size),0,TAU);pen.strokeStyle=col;pen.lineWidth=2;pen.stroke()}
@@ -218,6 +226,28 @@ function overlay(){
  }
  }
 }
+// 抓取：夾爪在水平面上跟著指標走，靠近零件會自動下降夾取，放開後放到最近的平台
+const gripAt=()=>{const p=free||pose(phase);return project([p.x,p.y,.92+p.lift])};
+function onGrip(e){const b=c.getBoundingClientRect(),q=gripAt();return hypot(e.clientX-b.left-q[0],e.clientY-b.top-q[1])<max(scale*.58,34)}
+function floorAt(e,z){const b=c.getBoundingClientRect(),dir=add(add(mul(V,-13),mul(R,(e.clientX-b.left-w/2)/scale)),mul(T,-(e.clientY-b.top-h/2)/scale));return add(eye,mul(dir,(z-eye[2])/dir[2]))}
+function startGrab(e){
+ const p=pose(phase);if(!free)free={...p,i:p.held||phase%1<.5?p.i:1-p.i,resume:playing||goal!==null};
+ goal=null;playing=false;grabbed=tried=true;free.z=.92+free.lift;const f=floorAt(e,free.z);free.dx=free.x-f[0];free.dy=free.y-f[1];free.tx=free.x;free.ty=free.y;controls()
+}
+function moveGrab(e){
+ const f=floorAt(e,free.z);let x=f[0]+free.dx-base[0],y=f[1]+free.dy;x=min(x,-.35);const r=hypot(x,y),k=clamp(r,1.55,3.4)/r;free.tx=base[0]+x*k;free.ty=y*k
+}
+function follow(dt){
+ const f=free,gap=(a,b)=>hypot(a[0]-b[0],a[1]-b[1]),here=[f.x,f.y];
+ let to=[f.tx,f.ty],lift=1.05,close=f.held;
+ if(f.held&&!grabbed){const q=pedestals[f.q];to=q;if(gap(here,q)<.05)lift=0;if(f.lift<.03){close=false;if(f.grip<.08){f.held=false;f.i=f.q}}}
+ else if(!f.held){const p=pedestals[f.i];if(!grabbed){to=p;lift=gap(here,p)<.3?1.12:f.lift;close=false}else{lift=.85;if(gap(to,p)<.45){to=p;if(gap(here,p)<.07)lift=0;if(f.lift<.03){close=true;if(f.grip>.92)f.held=true}}}}
+ const k=1-Math.exp(-dt*9),ox=f.x,oy=f.y,oz=f.lift;f.x+=(to[0]-f.x)*k;f.y+=(to[1]-f.y)*k;f.lift+=(lift-f.lift)*(1-Math.exp(-dt*6.5));f.grip+=((close?1:0)-f.grip)*(1-Math.exp(-dt*14));
+ const v=hypot(f.x-ox,f.y-oy,f.lift-oz)/max(dt,.004);f.v=(f.v||0)*.8+v*.2;power.push(clamp(.14+.13*f.v+(f.held?.24+.1*max(0,(f.lift-oz)/max(dt,.004)):0)+Math.random()*.03,0,.97));if(power.length>150)power.shift();
+ if(!grabbed&&!f.held&&gap([f.x,f.y],pedestals[f.i])<.02&&Math.abs(f.lift-1.12)<.02&&f.grip<.05){phase=f.i;free=null;power=[];playing=f.resume;controls()}
+ dirty=true
+}
+c.addEventListener('touchstart',e=>{if(e.touches.length===1&&onGrip(e.touches[0]))e.preventDefault()},{passive:false});
 window.refreshMode=modeLabel;
 all('#modes button').forEach(b=>b.onclick=()=>switchMode(Number(b.dataset.mode)));
 
@@ -239,21 +269,26 @@ dirty=true
 function animate(now){
 let dt=min(.08,(now-previous)/1000);previous=now;
 if(w&&h&&visible&&!document.hidden){
-if(playing||goal!==null){
+if(free)follow(dt);
+else if(playing||goal!==null){
 phase+=dt/(goal===null?3.8:2.6);
 if(goal!==null&&phase>=goal){phase=goal;goal=null;controls()}
 if(phase>=2&&goal===null)phase-=2;
 dirty=true}
 if(dirty&&now-last>(gl?16:37)){paint();last=now;range.value=phase*500}
+if(!tried&&!dirty&&now-last>50)dirty=true;
 }requestAnimationFrame(animate)}
-function move(){if(goal!==null)return;playing=false;goal=Math.floor(phase+.27)+1;controls()}
-toggle.onclick=()=>{if(goal!==null){goal=null;playing=false}else playing=!playing;controls()};
+function move(){if(goal!==null||free)return;playing=false;goal=Math.floor(phase+.27)+1;controls()}
+toggle.onclick=()=>{if(free)return;if(goal!==null){goal=null;playing=false}else playing=!playing;controls()};
 transfer.onclick=action;
 reset.onclick=()=>{az=-.52;el=.315;zoom=1;dirty=true};
-range.oninput=()=>{playing=false;goal=null;phase=Number(range.value)/500;dirty=true;controls()};
-c.onpointerdown=e=>{if(drag)return;c.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,az,el,id:e.pointerId};c.classList.add('moving')};
-c.onpointermove=e=>{if(drag&&drag.id===e.pointerId){az=drag.az+(e.clientX-drag.x)*5/w;el=clamp(drag.el+(e.clientY-drag.y)*2.7/h,.09,1.22);dirty=true}};
-c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(!drag||e.pointerId!==drag.id)return;let x=e.clientX-drag.x,y=e.clientY-drag.y;drag=null;c.classList.remove('moving');if(e.type==='pointerup'&&hypot(x,y)<5)action()};
+range.oninput=()=>{free=null;grabbed=false;playing=false;goal=null;phase=Number(range.value)/500;dirty=true;controls()};
+c.onpointerdown=e=>{if(drag)return;c.setPointerCapture(e.pointerId);drag={x:e.clientX,y:e.clientY,az,el,id:e.pointerId,grip:onGrip(e)};c.classList.add('moving')};
+c.onpointermove=e=>{
+if(!drag){if(e.pointerType==='mouse')c.style.cursor=onGrip(e)?'pointer':'';return}
+if(drag.grip&&drag.id===e.pointerId){if(!grabbed&&hypot(e.clientX-drag.x,e.clientY-drag.y)>4)startGrab(e);if(grabbed)moveGrab(e);return}
+if(drag.id===e.pointerId){az=drag.az+(e.clientX-drag.x)*5/w;el=clamp(drag.el+(e.clientY-drag.y)*2.7/h,.09,1.22);dirty=true}};
+c.onpointerup=c.onpointercancel=c.onlostpointercapture=e=>{if(!drag||e.pointerId!==drag.id)return;let x=e.clientX-drag.x,y=e.clientY-drag.y;drag=null;c.classList.remove('moving');if(grabbed){grabbed=false;if(free.held){const near=pedestals.map(p=>hypot(p[0]-free.x,p[1]-free.y));free.q=near[0]<near[1]?0:1}return}if(e.type==='pointerup'&&hypot(x,y)<5)action()};
 c.onkeydown=e=>{let k=e.key;if(['ArrowLeft','ArrowRight','ArrowDown','ArrowUp',' ','Enter'].includes(k)){e.preventDefault();if(k===' '||k==='Enter')action();else{az+=(k==='ArrowRight'?1:k==='ArrowLeft'?-1:0)*.15;el=clamp(el+(k==='ArrowUp'?.09:k==='ArrowDown'?-.09:0),.09,1.22);dirty=true}}};
 $('#closer').onclick=()=>{zoom=min(zoom+.1,1.36);dirty=true};
 $('#farther').onclick=()=>{zoom=max(zoom-.1,.72);dirty=true};

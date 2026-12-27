@@ -35,10 +35,10 @@ const viewer=$('#detail');
 const investigations=[
 '影像辨識|Computer Vision','智慧製造|Smart Manufacturing','訊號處理|Signal Processing','邊緣運算與物聯網|Edge Computing & IoT'];
 const questions=[
-'零件在移動時，如何同時追蹤外圈和中心孔？|How can we track a moving part and its center hole together?',
-'只看用電曲線，能分辨機台正在取料、搬運或待機嗎？|Can power consumption tell us when a machine is picking, moving or idle?',
-'如何從馬達振動中分辨短暫異常與背景雜訊？|Can we distinguish a transient fault from background vibration?',
-'網路中斷時，哪些推論工作該留在產線端？|Which inference tasks should stay on the production line when connectivity drops?'];
+'零件移動時，外圈和中心孔同時被追蹤。|The outer ring and center hole are tracked together as the part moves.',
+'手臂取料、搬運、待機，用電曲線各有不同的樣子。|Picking, moving and idling each leave a different shape in the power curve.',
+'馬達振動出現短暫尖峰時，波形上立刻看得出來。|A brief spike in motor vibration shows up in the waveform at once.',
+'網路中斷時，推論留在產線端繼續執行。|When connectivity drops, inference keeps running on the production line.'];
 const featured=[6,1,4,0],sources={4:2,7:5,8:0,9:1,10:4,11:3};
 function paperAt(i){
  if(viewer.open)viewer.close();
@@ -47,7 +47,7 @@ function paperAt(i){
 }
 function topicMail(i){
  const subject=t('研究方向討論|Research inquiry')+' — '+topics[i][2];
- const body=t('陳老師您好，\n\n我想了解以下研究問題：|Dear Professor Chen,\n\nI would like to discuss this question: ')+t(questions[i])+t('\n\n我的背景與相關修課：\n作品或專題連結：\n想進一步了解的方向：\n|\n\nBackground and relevant courses: \nProject link: \nResearch interests: \n');
+ const body=t('陳老師您好，\n\n我想進一步了解這個研究方向：|Dear Professor Chen,\n\nI would like to learn more about this research direction: ')+t(questions[i])+t('\n\n我的背景與相關修課：\n作品或專題連結：\n想進一步了解的方向：\n|\n\nBackground and relevant courses: \nProject link: \nResearch interests: \n');
  return 'mailto:chchen@ncut.edu.tw?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(body)
 }
 function drawGallery(){
@@ -60,7 +60,7 @@ function field(i){
  $('#cases').innerHTML=fields[i].map(j=>{const [,zh,eg,body,,src]=topics[j];return '<details><summary>'+(en?eg:zh)+'</summary><p>'+t(body)+'</p><small>'+src+'</small></details>'}).join('');
  all('#cases details').forEach((item,n)=>{let idx=sources[fields[i][n]];if(idx===undefined)return;
  let b=document.createElement('button');b.className='cite';b.textContent=t('查看論文|View paper')+' ↗';b.onclick=()=>paperAt(idx);item.append(b)});
- $('#inquiry').innerHTML='<small>'+t('延伸問題|Research question')+'</small><p>'+t(questions[i])+'</p><a href="'+topicMail(i)+'">'+t('我想研究這個 · 聯絡陳老師|Discuss this topic with Dr. Chen')+' ↗</a>';
+ $('#inquiry').innerHTML='<small>'+t('研究方向|Research direction')+'</small><p>'+t(questions[i])+'</p><a href="'+topicMail(i)+'">'+t('我想研究這個 · 聯絡陳老師|Discuss this topic with Dr. Chen')+' ↗</a>';
  viewer.showModal();viewer.scrollTop=0
 }
 all('dialog').forEach(d=>{d.querySelector('.dismiss').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}})

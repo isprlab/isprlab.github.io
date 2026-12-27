@@ -3,10 +3,15 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>ISPR Lab · 陳承輝 Cheng-Hui Chen</title>
 <meta name="description" content="國立勤益科技大學資工系｜智能訊號預測與影像辨識實驗室 · ISPR Lab, National Chin-Yi University of Technology">
+<meta property="og:title" content="ISPR Lab · 陳承輝 Cheng-Hui Chen">
+<meta property="og:description" content="國立勤益科技大學資工系｜智能訊號預測與影像辨識實驗室">
+<meta property="og:image" content="https://isprlab.github.io/lab.jpg">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
 </head><body><div id="home"><header>
 <a href="#home" class="brand" aria-label="ISPR Lab Home"><svg viewBox="0 0 51 40" fill="none" stroke="currentColor" stroke-width="4.7" stroke-linecap="round"><path d="M4 21v5m8-13v18M20 5v31M28 11v17M36 5v26M44 14v7"/></svg>ISPR<span>Lab</span></a>
-<nav><a href="#quest" data-t="3D 探險|3D Lab"></a><a href="#profile" data-t="主持人|Profile"></a><a href="#research" data-t="研究領域|Research"></a><a href="#work" data-t="研究成果|Research Output"></a><a href="#honors" data-t="獎項與榮譽|Honors"></a></nav>
+<nav><a href="#quest" data-t="3D 實驗室|3D Lab"></a><a href="#profile" data-t="主持人|Profile"></a><a href="#research" data-t="研究領域|Research"></a><a href="#work" data-t="研究成果|Research Output"></a><a href="#honors" data-t="獎項與榮譽|Honors"></a></nav>
 <div class="controls"><button id="lang">EN</button><a class="contact" href="#contact" data-t="聯絡我們|Contact"></a><button id="menu" aria-label="Menu" aria-expanded="false"><svg width="24" height="20" viewBox="0 0 24 20" stroke="currentColor" stroke-width="2"><path d="M1 6H23M1 14H23"/></svg></button></div>
 </header>
 <div class="hero">
@@ -19,25 +24,25 @@
 <a href="#honors" class="award">
 <svg viewBox="0 0 66 60" aria-hidden="true"><defs><g id="leaf"><path d="M32 55Q-2 42 14 11" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 18Q11 9 23 4Q21 12 11 18M9 25Q2 19 7 11Q11 17 9 25M9 32Q1 29 1 20Q7 24 9 32M12 40Q2 38 1 30Q9 32 12 40M18 47Q8 48 5 40Q14 41 18 47M27 52Q18 57 11 49Q18 49 27 52M10 26Q10 18 20 15Q18 22 10 26M10 33Q11 25 19 23Q17 31 10 33M13 40Q12 32 19 31Q19 37 13 40M19 46Q15 40 21 37Q24 42 19 46M28 52Q20 48 25 43Q30 46 28 52"/></g></defs><use href="#leaf"/><use href="#leaf" transform="translate(66,0)scale(-1,1)"/><path d="M33 16l2.5 7 7.5.2-5.9 4.7 2 7.4-6.1-4.2-6.1 4.2 2-7.4-5.9-4.7 7.5-.2z"/></svg>
 <div><strong>2020 R&amp;D 100 Awards</strong><small>Winner</small></div>
-</a><a class="go" href="#quest"><span>▶</span> <b data-t="探險 ISPR Lab|Explore ISPR Lab"></b> <small>3D</small></a>
+</a><a class="go" href="#quest"><span>▶</span> <b data-t="走進實驗室|Step into the lab"></b> <small>3D</small></a>
 </div>
 <div id="visual">
 <div id="modes" role="group" aria-label="Research simulations">
 <button data-mode="1">Manufacturing</button><button data-mode="0">Vision</button><button data-mode="2">Signals</button><button data-mode="3">Edge IoT</button></div>
 <div class="stage"><canvas id="grid" aria-hidden="true"></canvas><canvas id="machine" tabindex="0" aria-label="3D 機械手臂．拖曳或方向鍵旋轉，按 Enter 搬運零件"></canvas><canvas id="telemetry" aria-hidden="true"></canvas></div>
 <div class="tools"><button id="closer" aria-label="放大 / Zoom in">+</button><button id="farther" aria-label="縮小 / Zoom out">−</button><button id="reset" aria-label="重設視角"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button></div>
-<div class="console"><span class="hint"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/></svg><span data-t="拖曳旋轉 3D 視角|Drag to rotate"></span></span><button id="toggle"><i></i></button><input type="range" min="0" max="1000" id="step" value="140" aria-label="動作進度 / Motion timeline"><button id="transfer">搬運零件</button></div>
+<div class="console"><span class="hint"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/></svg><span data-t="抓住夾爪拖動|Drag the gripper"></span></span><button id="toggle"><i></i></button><input type="range" min="0" max="1000" id="step" value="140" aria-label="動作進度 / Motion timeline"><button id="transfer">搬運零件</button></div>
 </div>
 </div><div class="labline">
 <div><small id="label"></small><div id="question"></div></div>
-<div class="paths"><button id="example"></button><button id="readPaper" data-t="相關論文 ↗|Paper ↗"></button><button id="launch" data-t="試玩這一站 →|Play station →"></button></div>
+<div class="paths"><button id="example"></button><button id="readPaper" data-t="相關論文 ↗|Paper ↗"></button><button id="launch" data-t="看 3D 展示 →|See it in 3D →"></button></div>
 </div></div>
 <main>
 <section id="research"><div class="sectionhead"><div class="headline"><h2>Research Areas</h2><small data-t="研究領域|ISPR Lab"></small></div></div>
 <div id="gallery"></div></section>
 <section id="quest">
-<div id="world"><canvas id="lab" aria-label="3D ISPR Lab" tabindex="0"></canvas><div id="pins"></div><div class="hud"><span>ISPR / 3D LAB</span><button id="turn" aria-label="旋轉地圖 / Rotate map">↻</button></div></div>
-<div class="mission"><div class="status"><small>LAB QUEST</small><b id="score"></b></div><div id="task" aria-live="polite"></div></div>
+<div id="world"><canvas id="lab" aria-label="3D 實驗室．數字鍵 1–4 進入站台，方向鍵移動小車或轉動視角，Esc 回地圖" tabindex="0"></canvas><div id="pins"></div><div class="hud"><button id="back" hidden></button><span id="where">ISPR Lab 3D</span><div><button id="turn" aria-label="旋轉地圖 / Rotate map"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button><button id="expand" aria-label="全畫面 / Full view"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button></div></div></div>
+<div class="mission"><div id="stations" role="group" aria-label="3D 展示 / Exhibits"></div><div id="task"></div></div>
 </section>
 <section id="profile"><div class="sectiontitle"><img src="portrait.png" alt="陳承輝 Cheng-Hui Chen" width="116" height="116"><small data-t="實驗室主持人|ISPR Lab"></small><h2>Principal Investigator</h2></div><div><h3>Cheng-Hui Chen, Ph.D. <span>陳承輝</span></h3>
 <p data-t="國立勤益科技大學資訊工程系助理教授，國立中興大學資訊工程博士。曾任資訊工業策進會綠色製程科技中心組長、技術經理及虎尾科技大學合聘研究員。|Cheng-Hui Chen is an assistant professor of computer science and information engineering at National Chin-Yi University of Technology. He earned his Ph.D. in computer science from National Chung Hsing University. He previously led a team at the Institute for Information Industry and held a joint research appointment at National Formosa University."></p>
@@ -54,4 +59,4 @@
 <dialog id="detail"><button class="dismiss" aria-label="關閉 / Close">×</button><div class="media" id="large" role="img"></div>
 <div class="caption"><small id="areaEn"></small><h2 id="areaTitle"></h2><p id="areaCopy"></p>
 <div id="cases"></div><div id="inquiry"></div></div></dialog>
-<script src="main.js"></script><script src="robot.js"></script><script src="quest.js"></script></body></html>
+<script src="main.js"></script><script src="robot.js"></script><script src="lab3d.js"></script></body></html>
