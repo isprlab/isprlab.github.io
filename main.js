@@ -123,6 +123,6 @@ function asks(){
 function render(){
  document.documentElement.lang=en?'en':'zh-Hant';$('#lang').textContent=en?'繁中':'EN';all('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
  drawGallery();tabs('#filters',groups,setFilter);setFilter(filter,expanded);
- honors();window.drawPulse?.();asks();window.translateGame?.();window.updateControls?.();window.refreshMode?.()
+ honors();asks();window.translateGame?.();window.updateControls?.();window.refreshMode?.()
 }
 $('#lang').onclick=()=>{en=!en;render()};render()
