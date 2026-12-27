@@ -73,13 +73,13 @@ const student=[
 const awards=[
 ['2023 · Best Exhibit Award','台灣創新技術博覽會 · 科專成果|Taiwan Innotech Expo'],
 ['2023 · Best Paper Award','創新發明應用研討會|Conference on Applications of Innovation & Invention'],
-['2023 · Honorary Member','中華民國斐陶斐榮譽學會|Phi Tau Phi Scholastic Honor Society'],
+['2023 · Honorary Member','中華民國斐陶斐榮譽學會 · 國立中興大學|Phi Tau Phi Scholastic Honor Society · National Chung Hsing University'],
 ['2021 · Professional Excellence Award','資訊工業策進會|Institute for Information Industry'],
 ['2021 · Silver Medal','Taiwan Innotech Expo'],
 ['2020 · Gold Medal','Taiwan Innotech Expo'],
 ['2020 · Outstanding Youth Electrical Engineer Award','中國電機工程學會|Chinese Institute of Electrical Engineering']];
 function honors(){
- $('#moreawards').innerHTML='<details open><summary>'+t('Student Awards · 指導學生獲獎|Student Awards')+'</summary>'+rows(student)+'</details><details><summary>'+t('Other Honors · 個人與團隊|Individual & Team Honors')+'</summary>'+rows(awards)+'</details>'
+ $('#moreawards').innerHTML='<details open><summary>'+t('Student Awards · 指導學生獲獎|Student Awards')+'</summary>'+rows(student)+'</details><details open><summary>'+t('Other Honors · 個人與團隊|Individual & Team Honors')+'</summary>'+rows(awards)+'</details>'
 }
 work[0].push(
 ['2026 · Journal of Information Science and Engineering · Accepted','Efficient Component Counting Framework Based on Connected Component–Driven Minimum Bounding Rectangle Generation'],
