@@ -4,8 +4,8 @@ let en=false,filter=0,expanded=false;
 const t=s=>s.split('|')[+en]||s.split('|')[0];
 const groups=['期刊論文|Journals','研討會|Conferences','研究計畫|Projects','專利|Patents'];
 const work=[
-[['2026 · Internet of Things · 102185','MIST: A Resource-Aware Edge-Cloud Collaborative Framework for IoT-Enabled Continuous Micro-Affective Monitoring'],
-['2026 · Electronics · 15(15), 3430','Power-Aware State Recognition for Digital Twins: Non-Intrusive Industrial Monitoring of Solder Paste Printers'],
+[['2026 · Internet of Things','MIST: A Resource-Aware Edge-Cloud Collaborative Framework for IoT-Enabled Continuous Micro-Affective Monitoring'],
+['2026 · Electronics','Power-Aware State Recognition for Digital Twins: Non-Intrusive Industrial Monitoring of Solder Paste Printers'],
 ['2026 · Sensors and Materials · Accepted','A Selective Kernel Attention Framework for Tiny Bee Detection in Agricultural Monitoring']],
 [['2023 · IS3C','在故障資料有限的條件下預測液壓系統失效|Hydraulic system failure prediction with limited fault data'],['2023 · SGIoT','利用分群演算法優化配送網路|Cluster-based optimization of delivery networks'],['2020 · Frontier Computing','多站式表面黏著製程的品質追溯|Tracing quality across multistation SMT production']],
 [['2026–2027 · 國科會 ∙ 計畫主持人|2026–2027 · NSTC · Principal Investigator','杜蘭小麥即時分級與異物辨識的雙階段深度學習系統|Two-stage deep learning for real-time durum wheat grading and foreign object detection'],['2026–2027 · 富聿工業 ∙ 計畫主持人|2026–2027 · 富聿工業 · Principal Investigator','以機器視覺檢查鋁擠型材表面品質|Machine vision for inspecting extruded aluminum profiles'],['2025–2026 · 頡亨資訊 ∙ 計畫主持人|2025–2026 · 頡亨資訊 · Principal Investigator','農產品加工流程的影像辨識與品質檢測|Visual recognition and quality inspection in agricultural processing']],
@@ -65,30 +65,31 @@ function field(i){
 }
 all('dialog').forEach(d=>{d.querySelector('.dismiss').onclick=()=>d.close();d.onclick=e=>{if(e.target===d)d.close()}})
 const student=[
-['2026 · Green Idea · Silver Medal','鋼材瑕疵生成式高光去除與多類辨識即時檢測|Real-time steel defect detection with generative glare removal'],
-['2026 · Green Idea · Bronze Medal','整合生成式 AI 虛擬試衣與智慧推薦之永續時尚購物平台|Sustainable fashion with generative virtual try-on and personalized recommendations'],
-['2026 · USR 智慧醫護創新科技全國應用大賽 · 智慧照護第三名|2026 · USR Smart Care · Third Place','基於 AI 手語辨識之高齡聽障無障礙通訊系統|Accessible communication for older adults with hearing loss through AI sign language recognition'],
-['2026 · USR 智慧醫護創新科技全國應用大賽 · 智慧照護佳作|2026 · USR Smart Care · Honorable Mention','情緒感知式智慧照護平台|Emotion-aware smart care platform'],
-['2025 · 智慧永續循環技術研討會暨專題競賽 · 大專組優選|2025 · Smart Sustainability Project Competition · College Merit Award','微觀穀識：多模型融合的細粒度穀物品質監測系統|Fine-grained grain quality monitoring through model fusion']];
+['silver','2026','綠點子國際發明暨設計競賽|Green Idea International Invention & Design Competition','銀牌|Silver Medal'],
+['bronze','2026','綠點子國際發明暨設計競賽|Green Idea International Invention & Design Competition','銅牌|Bronze Medal'],
+['third','2026','USR 智慧醫護創新科技全國應用大賽|USR National Smart Care Competition','第三名|Third Place'],
+['merit','2026','USR 智慧醫護創新科技全國應用大賽|USR National Smart Care Competition','佳作|Honorable Mention'],
+['merit','2025','智慧永續循環專題競賽|Smart Sustainability Project Competition','優選|Merit Award']];
 const awards=[
-['2023 · Best Exhibit Award','台灣創新技術博覽會 · 科專成果|Taiwan Innotech Expo'],
-['2023 · Best Paper Award','創新發明應用研討會|Conference on Applications of Innovation & Invention'],
-['2023 · Honorary Member','中華民國斐陶斐榮譽學會 · 國立中興大學|Phi Tau Phi Scholastic Honor Society · National Chung Hsing University'],
-['2021 · Professional Excellence Award','資訊工業策進會|Institute for Information Industry'],
-['2021 · Silver Medal','Taiwan Innotech Expo'],
-['2020 · Gold Medal','Taiwan Innotech Expo'],
-['2020 · Outstanding Youth Electrical Engineer Award','中國電機工程學會|Chinese Institute of Electrical Engineering']];
+['2023','斐陶斐榮譽學會榮譽會員（國立中興大學）|Phi Tau Phi Honor Society, Honorary Member (National Chung Hsing University)'],
+['2023','台灣創新技術博覽會 Best Exhibit Award|Taiwan Innotech Expo, Best Exhibit Award'],
+['2023','創新發明應用研討會 最佳論文獎|Conference on Applications of Innovation & Invention, Best Paper Award'],
+['2021','資訊工業策進會 Professional Excellence Award|Institute for Information Industry, Professional Excellence Award'],
+['2021','台灣創新技術博覽會 銀牌|Taiwan Innotech Expo, Silver Medal'],
+['2020','台灣創新技術博覽會 金牌|Taiwan Innotech Expo, Gold Medal'],
+['2020','中國電機工程學會 優秀青年電機工程師獎|Chinese Institute of Electrical Engineering, Outstanding Youth Engineer Award']];
+const medal=k=>'<svg class="medal '+k+'" viewBox="0 0 64 76" aria-hidden="true"><path class="ribbon" d="M18 2h12l6 24-13 6zM46 2H34l-6 24 13 6z"/><circle cx="32" cy="48" r="24"/><circle class="ring" cx="32" cy="48" r="18.5"/>'+(k==='merit'?'<path class="mark" d="m32 36 3.6 7.6 8.3 1.1-6.1 5.8 1.5 8.3-7.3-4-7.3 4 1.5-8.3-6.1-5.8 8.3-1.1z"/>':'<text x="32" y="56.500">'+(k==='silver'?2:3)+'</text>')+'</svg>';
 function honors(){
- $('#moreawards').innerHTML='<details open><summary>'+t('Student Awards · 指導學生獲獎|Student Awards')+'</summary>'+rows(student)+'</details><details open><summary>'+t('Other Honors · 個人與團隊|Individual & Team Honors')+'</summary>'+rows(awards)+'</details>'
+ $('#moreawards').innerHTML='<h3>'+t('學生獲獎|Student awards')+'</h3><div class="medals">'+student.map(([k,y,name,prize])=>'<div>'+medal(k)+'<b>'+t(prize)+'</b><span>'+t(name)+'</span><small>'+y+'</small></div>').join('')+'</div><h3>'+t('個人與團隊|Individual and team honors')+'</h3><ul class="honorlist">'+awards.map(([y,name])=>'<li><small>'+y+'</small>'+t(name)+'</li>').join('')+'</ul>'
 }
 work[0].push(
 ['2026 · Journal of Information Science and Engineering · Accepted','Efficient Component Counting Framework Based on Connected Component–Driven Minimum Bounding Rectangle Generation'],
-['2025 · Mobile Networks and Applications · 30(3–4), 497–507','An Anomaly Detection Mechanism Based on Multiscale Frequency Features for Transient Signals'],
-['2025 · Electronics · 14(18), 3594','Private 5G and AIoT in Smart Agriculture: A Case Study of Black Fungus Cultivation'],
-['2025 · Sensors and Materials · 37, 2935–2948','Enhancing YOLOv8 by Adding Global Attention Mechanism to Identify Targets in Complex Backgrounds'],
-['2023 · Sensors and Materials · 35, 3537–3550','Time-series-based Equipment Failure Diagnosis Mechanism in the Context of Minority Failure Samples'],
-['2023 · International Journal of Applied Science and Engineering · 20(4)','An Automated Optical Shelf Welding Pre-inspection System'],
-['2022 · Applied Sciences · 12(18), 9286','Designing a Hybrid Equipment-Failure Diagnosis Mechanism under Mixed-Type Data with Limited Failure Samples']);
+['2025 · Mobile Networks and Applications','An Anomaly Detection Mechanism Based on Multiscale Frequency Features for Transient Signals'],
+['2025 · Electronics','Private 5G and AIoT in Smart Agriculture: A Case Study of Black Fungus Cultivation'],
+['2025 · Sensors and Materials','Enhancing YOLOv8 by Adding Global Attention Mechanism to Identify Targets in Complex Backgrounds'],
+['2023 · Sensors and Materials','Time-series-based Equipment Failure Diagnosis Mechanism in the Context of Minority Failure Samples'],
+['2023 · International Journal of Applied Science and Engineering','An Automated Optical Shelf Welding Pre-inspection System'],
+['2022 · Applied Sciences','Designing a Hybrid Equipment-Failure Diagnosis Mechanism under Mixed-Type Data with Limited Failure Samples']);
 work[1].splice(2,0,
 ['2023 · 創新發明應用研討會 · Best Paper Award','從不平衡資料預測故障事件|Fault prediction from imbalanced observations'],
 ['2021 · IEEE/ACIS SNPD','Pipeline Manager 半自動資料流程分析架構|Pipeline Manager for semi-automated dataflow analysis']);
@@ -103,11 +104,9 @@ work[2].push(
 const patents=['診斷模型最佳化方法與系統|Automated optimization of diagnostic models','建立預測模型並監測產品品質|Predictive modeling and product quality monitoring','振動設備的運轉狀態評估|Assessing operating conditions of vibrating equipment','診斷設備及方法|Diagnostic device and method','排程方法與系統|Scheduling method and system','加工設備的用電量估算|Estimating electricity use in machining','工具機的耗電量預測|Predicting machine tool energy consumption'];
 work[3]=[['2023 · TW202312042A',0],['2023 · CN115775037A',0],['2023 · US20230076967A1',0],['2022 · CN112926760B',1],['2022 · CN114492498A',2],['2022 · TW I789641',2],['2020 · TW I709054',1],['2019 · CN 3402576',3],['2018 · CN108121306A',4],['2018 · TW I616827B',4],['2017 · CN106611233A',5],['2017 · TW I580145',5],['2017 · TW I571716',3],['2016 · TW I571820',6],['2016 · CN105574058A',6]].map(([meta,i])=>[meta,patents[i]]);
 const byline=["Cheng-Hui Chen, Zi-En Huang, Yu-Huei Cho, and Chen-Kun Tsung","Chen-Kun Tsung, Cheng-Hui Chen, and Hsiao-Yu Wang","Ming-Te Chen, Cheng-Hui Chen, Yu-Min Tu, and Yi-Ying Chang","Chuan-Kang Liu, Wei-Jyun Wang, Shin-Yu Liu, Cheng-Hui Chen, Shao-Wei Chu, Fu-Hsing Wu, Ching-Tung Peng, Chuen-Horng Lin, Mao-Hsiang Chan, Jiunn-Lin Wu, and Ruey-Feng Chang","Hsiao-Yu Wang and Cheng-Hui Chen","Cheng-Hui Chen, Wei-Han Kuo, and Hsiao-Yu Wang","Ming-Te Chen, Cheng-Hui Chen, Chun-Ting Lin, and Yi-Ying Chang","Cheng-Hui Chen, Yung-Kuan Chan, and Shyr-Shen Yu","Cheng-Hui Chen, Zi-Yi Lim, Hsien-Chou Liao, Bo-Yin Cai, and Ci-Yi Lai","Cheng-Hui Chen, Chen-Kun Tsung, and Shyr-Shen Yu"];
-const dois=['10.1016/j.iot.2026.102185','10.3390/electronics15153430',null,null,'10.1007/s11036-025-02471-8','10.3390/electronics14183594','10.18494/SAM5696','10.18494/SAM4579',null,'10.3390/app12189286'];
 function journals(list){
  return list.map(([meta,title],n)=>{
- const link=dois[n]?'https://doi.org/'+dois[n]:n===8?'https://ir.lib.nycu.edu.tw/handle/11536/181969':null;
- return '<article class="row" tabindex="-1" id="journal-'+n+'"><small>'+meta+'</small><b lang="en">'+title+'</b><div class="authors">'+byline[n].replace('Cheng-Hui Chen','<strong>Cheng-Hui Chen</strong>')+'</div>'+(link?'<a class="cite" href="'+link+'" target="_blank" rel="noopener">'+(dois[n]?'DOI · '+dois[n]:t('典藏紀錄|Repository'))+' ↗</a>':'')+'</article>'
+ return '<article class="row" tabindex="-1" id="journal-'+n+'"><small>'+meta+'</small><b lang="en">'+title+'</b><div class="authors">'+byline[n].replace('Cheng-Hui Chen','<strong>Cheng-Hui Chen</strong>')+'</div></article>'
  }).join('')
 }
 function setFilter(i,full=false){
@@ -117,9 +116,13 @@ function setFilter(i,full=false){
  $('.more').onclick=()=>{let wasOpen=expanded;setFilter(filter,!wasOpen);if(wasOpen)$('#work').scrollIntoView({block:'start'});else all('#papers .row')[3]?.scrollIntoView({block:'nearest'})}
 }
 function tabs(id,list,fn){$(id).innerHTML=list.map(s=>'<button>'+t(s)+'</button>').join('');all(id+' button').forEach((el,i)=>el.onclick=()=>fn(i))}
+function asks(){
+ const mail=(subject,body)=>'mailto:chchen@ncut.edu.tw?subject='+encodeURIComponent(t(subject))+'&body='+encodeURIComponent(t(body));
+ $('#asks').innerHTML='<a href="'+mail('想加入 ISPR Lab|Joining ISPR Lab','陳老師您好，\n\n我想了解專題或研究所的加入方式。\n\n系級：\n感興趣的方向：\n做過的作品：\n|Dear Professor Chen,\n\nI would like to learn about joining the lab.\n\nProgram and year: \nInterests: \nPast work: \n')+'">'+t('我是學生，想加入|I am a student')+'</a><a href="'+mail('產學合作洽詢|Industry collaboration','陳老師您好，\n\n我們想洽談合作。\n\n公司：\n想解決的問題：\n目前的設備或資料：\n|Dear Professor Chen,\n\nWe would like to discuss a collaboration.\n\nCompany: \nProblem to solve: \nEquipment or data available: \n')+'">'+t('我是企業，想合作|I represent a company')+'</a>'
+}
 function render(){
  document.documentElement.lang=en?'en':'zh-Hant';$('#lang').textContent=en?'繁中':'EN';all('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
  drawGallery();tabs('#filters',groups,setFilter);setFilter(filter,expanded);
- honors();window.translateGame?.();window.updateControls?.();window.refreshMode?.()
+ honors();window.drawPulse?.();asks();window.translateGame?.();window.updateControls?.();window.refreshMode?.()
 }
 $('#lang').onclick=()=>{en=!en;render()};render()

@@ -38,6 +38,7 @@
 <div class="paths"><button id="example"></button><button id="readPaper" data-t="相關論文 ↗|Paper ↗"></button><button id="launch" data-t="看 3D 展示 →|See it in 3D →"></button></div>
 </div></div>
 <main>
+<section id="pulse"><div class="pulsehead"><div><h2 data-t="實驗室脈動|Lab pulse"></h2><p data-t="2025 年至今，每一次跳動都是一篇論文、一座獎或一個新計畫。拖曳可以往回看。|Since 2025, every beat is a paper, an award or a new project. Drag to look back."></p></div><div id="tally" role="group" aria-label="Lab activity"></div></div><div id="beat"><canvas tabindex="0"></canvas><div id="beatcard" hidden></div></div></section>
 <section id="research"><div class="sectionhead"><div class="headline"><h2>Research Areas</h2><small data-t="研究領域|ISPR Lab"></small></div></div>
 <div id="gallery"></div></section>
 <section id="quest">
@@ -49,14 +50,14 @@
 <p data-t="我和學生一起研究如何從影像、振動與電力訊號辨識設備狀態，並與企業合作，把模型帶到產線上驗證。|My students and I use images, vibration signals and power measurements to identify machine states. We work with industry partners to test our models on production lines."></p>
 </div></section>
 
-<section id="work"><div class="sectiontitle"><small data-t="研究成果|ISPR Lab"></small><h2>Publications<br>&amp; Projects</h2></div><div><div id="filters" role="group" aria-label="Research category"></div><div id="papers" aria-live="polite"></div><a class="source" href="https://teal-horse-zdzzv5.mystrikingly.com/" target="_blank" rel="noopener" data-t="原站完整書目|Original bibliography"></a></div></section>
+<section id="work"><div class="sectiontitle"><small data-t="研究成果|ISPR Lab"></small><h2>Publications<br>&amp; Projects</h2></div><div><div id="filters" role="group" aria-label="Research category"></div><div id="papers" aria-live="polite"></div></div></section>
 <section id="honors"><div class="sectiontitle"><small><span data-t="獎項與榮譽|ISPR Lab"></span></small><h2>Honors &amp; Awards</h2></div>
-<div><div class="distinction"><small>2020 · Software / Services</small><h3 class="prize">R&amp;D 100 Awards</h3><b lang="en">Production Decision Support System (PDSS) with Digital Twins Solution for Bicycle Industry</b><p data-t="這套系統運用數位雙生技術，協助自行車製造商預測產品品質，追查製程異常的原因。|The system uses digital twins to help bicycle manufacturers predict product quality and trace the causes of process anomalies."></p></div><div id="moreawards"></div></div></section>
+<div><div class="distinction"><small>2020</small><h3 class="prize">R&amp;D 100 Awards</h3><p data-t="全球百大科技獎，軟體與服務類得獎|Winner, Software and Services category"></p></div><div id="moreawards"></div></div></section>
 <section id="contact"><div class="sectiontitle"><small>Contact</small><h2 data-t="聯絡實驗室|Contact"></h2></div>
-<div><h3><a href="mailto:chchen@ncut.edu.tw">chchen@ncut.edu.tw</a></h3><p data-t="歡迎對電腦視覺、訊號分析或智慧製造有興趣的同學來信，也歡迎企業洽談研究合作。|We welcome students interested in computer vision, signal analysis or smart manufacturing, as well as industry partners exploring joint research."></p><p data-t="國立勤益科技大學 資訊工程系 ∙ E541-A 研究室 ∙ 分機 8740|Department of Computer Science and Information Engineering, NCUT · Office E541-A · Ext. 8740"></p></div></section>
+<div><h3><a href="mailto:chchen@ncut.edu.tw">chchen@ncut.edu.tw</a></h3><p data-t="歡迎對電腦視覺、訊號分析或智慧製造有興趣的同學來信，也歡迎企業洽談研究合作。|We welcome students interested in computer vision, signal analysis or smart manufacturing, as well as industry partners exploring joint research."></p><p data-t="國立勤益科技大學 資訊工程系 ∙ E541-A 研究室 ∙ 分機 8740|Department of Computer Science and Information Engineering, NCUT · Office E541-A · Ext. 8740"></p><div id="asks"></div></div></section>
 </main>
 <footer><span>ISPR Lab · National Chin-Yi University of Technology</span><a href="#home" data-t="回到首頁|Back to top"></a></footer>
 <dialog id="detail"><button class="dismiss" aria-label="關閉 / Close">×</button><div class="media" id="large" role="img"></div>
 <div class="caption"><small id="areaEn"></small><h2 id="areaTitle"></h2><p id="areaCopy"></p>
 <div id="cases"></div><div id="inquiry"></div></div></dialog>
-<script src="main.js"></script><script src="robot.js"></script><script src="lab3d.js"></script></body></html>
+<script src="main.js"></script><script src="pulse.js"></script><script src="robot.js"></script><script src="lab3d.js"></script></body></html>

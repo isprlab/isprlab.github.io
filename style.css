@@ -173,3 +173,19 @@ h3 span{margin:6px 0;display:block}#contact h3{font-size:clamp(20px,6.7vw,32px)}
 @media(max-width:800px){.mission .now{margin-bottom:10px}}
 .hud button{white-space:nowrap;flex-shrink:0}#where{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;text-shadow:0 1px 4px #04152a}
 @media(max-width:560px){html:lang(en) #back:not([hidden])+#where{display:none}}
+
+/* 實驗室脈動 */
+#pulse{display:block;border:0;background:#06182c;color:#f4faff;border-radius:20px;padding:0;margin:clamp(20px,3vw,44px) 0 clamp(26px,3vw,46px);overflow:hidden}
+.pulsehead{display:flex;justify-content:space-between;align-items:end;gap:20px 40px;flex-wrap:wrap;padding:clamp(22px,2.6vw,42px) clamp(18px,2.6vw,42px) 6px}.pulsehead h2{font-size:clamp(26px,2.4vw,42px);margin:0 0 6px;letter-spacing:-.01em}.pulsehead p{margin:0;color:#bfd4e8;font-size:1rem}
+#tally{display:flex;gap:clamp(14px,2.2vw,38px)}#tally button{text-align:left;display:flex;align-items:baseline;gap:9px;color:#dcebf8;font-size:.95rem;padding:8px 0;min-height:44px;border-bottom:2px solid transparent}#tally strong{font-size:clamp(30px,2.7vw,46px);line-height:1;color:var(--tone);font-weight:600;font-variant-numeric:tabular-nums}#tally button:hover,#tally [aria-pressed=true]{color:#fff;border-color:var(--tone)}
+#beat{position:relative;height:clamp(400px,33vw,470px)}#beat canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:ew-resize}#beat canvas:focus-visible{outline-offset:-4px}
+#beatcard{position:absolute;top:12px;left:0;max-width:min(330px,calc(100% - 20px));background:#113452;border-radius:9px;padding:9px 14px 11px;pointer-events:none}#beatcard small{display:block;font-size:.85rem;font-weight:600;margin-bottom:2px}#beatcard b{font-weight:600;font-size:1rem;line-height:1.4;display:block}
+/* 獎項 */
+#moreawards h3{font-size:1.2rem;margin:34px 0 16px}.distinction p{margin:0}
+.medals{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:26px 20px}.medals div{display:grid;justify-items:start;align-content:start;gap:3px}.medals b{font-size:1.12rem;margin-top:10px}.medals span{line-height:1.5;color:var(--sec);font-size:.96rem}.medals small{color:var(--sec);font-size:.9rem}
+.medal{width:58px;fill:#b9c5d1}.medal .ribbon{fill:#1d64b4}.medal .ring{fill:none;stroke:#ffffffb8;stroke-width:1.6}.medal text{font:700 25px Inter,sans-serif;text-anchor:middle;fill:#fff}.medal .mark{fill:#fff}.medal.silver{fill:#98a7b7}.medal.bronze,.medal.third{fill:#b87440}.medal.merit{fill:#2f7fc9}.medal.merit .ribbon,.medal.third .ribbon{fill:#123b66}
+.honorlist{list-style:none;margin:0;padding:0}.honorlist li{display:grid;grid-template-columns:62px 1fr;padding:12px 0;border-top:1px solid var(--line);line-height:1.5}.honorlist small{color:var(--accent);font-weight:600;font-size:.95rem;line-height:1.6}
+#asks{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}#asks a{padding:12px 20px;border-radius:9px;background:#0b2b4c;color:#fff;font-weight:600}#asks a:hover{background:#17508a}#asks a+a{background:none;color:inherit;box-shadow:inset 0 0 0 1px var(--line)}#asks a+a:hover{color:var(--accent)}
+@media(max-width:800px){#pulse{border-radius:14px}#tally{width:100%;justify-content:space-between;gap:8px}#tally button{flex-direction:column;align-items:flex-start;gap:3px;font-size:.88rem}#beat{height:400px}.medals{grid-template-columns:1fr 1fr;gap:24px 16px}}
+#beatcard small,.medals small,.honorlist small,.distinction small{letter-spacing:0;text-transform:none}
+@media(max-width:800px){.medals{grid-template-columns:1fr 1fr}}
