@@ -83,9 +83,10 @@ const medal=k=>'<svg class="medal '+k+'" viewBox="0 0 64 76" aria-hidden="true">
 // 經歷：[期間, 單位, 職稱, 說明, 類別]
 const career=[
 ['2024/08–|2024/08–','國立勤益科技大學|National Chin-Yi University of Technology','資訊工程系 助理教授，兼研究發展處實習就業組組長|Assistant Professor, CSIE; Director, Internship and Employment Section','','學界|Academia'],
-['2014/05–2024/07','財團法人資訊工業策進會|Institute for Information Industry (III)','綠色製程科技中心 組長<br>中區產業中心 技術經理、資深工程師|Section Manager, Green Process Technology Center<br>Technical Manager and Senior Engineer, Central Taiwan Industry Center','帶領團隊執行經濟部技術司等計畫，協助製造業改善產品品質與設備穩定。|Led teams on Ministry of Economic Affairs projects that helped manufacturers improve product quality and equipment stability.','產業研發 10 年|10 years of industry R&D'],
+['至 2024/07|Until 2024/07','財團法人資訊工業策進會|Institute for Information Industry (III)','綠色製程科技中心 組長|Section Manager, Green Process Technology Center','帶領團隊執行經濟部技術司等計畫，協助製造業改善產品品質與設備穩定。|Led teams on Ministry of Economic Affairs projects that helped manufacturers improve product quality and equipment stability.','產業研發|Industry R&D'],
 ['合聘|Joint appointment','國立虎尾科技大學|National Formosa University','合聘研究員|Joint Research Fellow','','學界|Academia'],
-['資策會之前|Before III','台灣大哥大|Taiwan Mobile','資深工程師|Senior Engineer','負責帳務系統的開發與維運。|Developed and maintained billing systems.','業界|Industry']];
+['2014/05 起|From 2014/05','財團法人資訊工業策進會|Institute for Information Industry (III)','中區產業中心 技術經理、資深工程師|Technical Manager and Senior Engineer, Central Taiwan Industry Center','','產業研發|Industry R&D'],
+['資策會之前|Before III','台灣大哥大|Taiwan Mobile','帳務技術處 資深工程師|Senior Engineer, Billing Technology Division','負責帳務系統的開發與維運。|Developed and maintained billing systems.','業界|Industry']];
 
 /* ---------- 畫面 ---------- */
 function menu(show){$('header').classList.toggle('show',show);$('#menu').setAttribute('aria-expanded',show)}
