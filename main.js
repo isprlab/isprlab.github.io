@@ -6,26 +6,18 @@ const t=s=>s.split('|')[+en]||s.split('|')[0];
 /* ---------- 內容 ---------- */
 // 四大領域：[圖片, 中文, 英文, 介紹段落]
 const topics=[
-['traffic','影像處理與辨識','Computer Vision',[
-'影像裡的目標常常彼此遮擋，大小差很多，背景也很雜亂。我們研究如何在這樣的畫面中找出物件，並判斷它們的類別。|Targets in real images overlap, vary widely in size and sit against cluttered backgrounds. We study how to locate and classify them.',
-'研究範圍包括微小目標偵測、密集物件計數、外觀相近物件的分級，以及反光表面的瑕疵檢測。|Our work covers tiny object detection, dense object counting, grading of visually similar items and defect inspection on reflective surfaces.']],
-['plant','智慧製造','Smart Manufacturing',[
-'產線上的瑕疵往往很小，又受到反光和表面紋路干擾。我們結合機器視覺與設備監測，找出產品瑕疵，也掌握製程狀態的變化。|Defects on a production line are often small and masked by glare or surface texture. We combine machine vision with equipment monitoring to find them and to follow changes in the process.',
-'做法包括表面瑕疵檢測、從用電特徵判斷機台狀態，以及為數位雙生提供即時資料。|Methods include surface inspection, recognizing machine states from power use, and supplying live data to digital twins.']],
-['signal','訊號處理與預測','Signal Processing',[
-'機台異常往往只出現在很短的時間。我們從振動、電力和熱影像等訊號，研究如何及早發現。|Machine faults often appear only briefly. We use vibration, power and thermal signals to detect them early.',
-'重點是故障資料很少的時候，怎麼用時間序列與頻率特徵，把短暫的異常和正常運轉分開。|A central question is how to separate brief anomalies from normal operation with time series and frequency features when few fault examples exist.']],
-['iot','物聯網與機電整合','IoT & Mechatronics',[
-'從現場感測、設備連線到雲端看板，我們研究如何整合機台狀態、報工及派工資訊。|Our work connects sensors and equipment with cloud dashboards to bring together machine status, production reporting and work dispatch.',
-'也研究運算該放在現場還是雲端，讓系統在網路不穩或資源有限時仍能反應。|We also study what should run on site and what in the cloud, so that systems keep responding when networks are unstable or resources are limited.']]];
+['traffic','影像處理與辨識','Computer Vision',['以深度學習進行物件偵測、計數、分級與瑕疵檢測，處理目標微小、互相遮擋、背景複雜或表面反光的影像。|Object detection, counting, grading and defect inspection with deep learning, for images with tiny or overlapping targets, complex backgrounds or reflective surfaces.']],
+['plant','智慧製造','Smart Manufacturing',['結合機器視覺與設備監測，進行產品表面瑕疵檢測、機台狀態辨識與製程監控，並提供數位雙生所需的即時資料。|Machine vision and equipment monitoring for surface inspection, machine state recognition and process monitoring, with live data for digital twins.']],
+['signal','訊號處理與預測','Signal Processing',['分析振動、電力與熱影像等訊號，以時間序列與頻率特徵偵測設備異常，並研究故障資料不足時的診斷方法。|Fault detection from vibration, power and thermal signals using time series and frequency features, including diagnosis with few fault samples.']],
+['iot','物聯網與機電整合','IoT & Mechatronics',['整合現場感測、設備連線與雲端看板，彙整機台狀態、報工與派工資訊，並研究邊緣與雲端的運算配置。|Integration of sensors, connected equipment and cloud dashboards for machine status, production reporting and dispatch, and how to divide computing between edge and cloud.']]];
 
 // 首頁手臂的四個模式（robot.js 使用）
 const investigations=['影像辨識|Computer Vision','智慧製造|Smart Manufacturing','訊號處理|Signal Processing','邊雲協同|Edge–Cloud Computing'];
 const captions=[
-'零件移動時，外圈和中心孔同時被追蹤。|The outer ring and center hole are tracked together as the part moves.',
-'手臂取料、搬運、待機，用電曲線各有不同的樣子。|Picking, moving and idling each leave a different shape in the power curve.',
-'馬達振動出現短暫尖峰時，波形上立刻看得出來。|A brief spike in motor vibration shows up in the waveform at once.',
-'網路中斷時，推論留在產線端繼續執行。|When connectivity drops, inference keeps running on the production line.'];
+'零件移動追蹤|Tracking a moving part',
+'手臂動作與用電曲線|Arm motion and power use',
+'馬達振動異常偵測|Motor vibration fault detection',
+'網路中斷時的產線端推論|On-site inference when the network is down'];
 
 // 期刊論文：[年份, 期刊, 題目, 作者]，* 為通訊作者
 const papers=[
@@ -80,13 +72,13 @@ const awards=[
 ['2020','中國電機工程學會 優秀青年電機工程師獎|Chinese Institute of Electrical Engineering, Outstanding Youth Engineer Award']];
 const medal=k=>'<svg class="medal '+k+'" viewBox="0 0 64 76" aria-hidden="true"><path class="ribbon" d="M18 2h12l6 24-13 6zM46 2H34l-6 24 13 6z"/><circle cx="32" cy="48" r="24"/><circle class="ring" cx="32" cy="48" r="18.5"/>'+(k==='merit'?'<path class="mark" d="m32 36 3.6 7.6 8.3 1.1-6.1 5.8 1.5 8.3-7.3-4-7.3 4 1.5-8.3-6.1-5.8 8.3-1.1z"/>':'<text x="32" y="56.500">'+(k==='silver'?2:3)+'</text>')+'</svg>';
 
-// 經歷：[期間, 單位, 職稱, 說明, 類別]
+// 經歷：[單位, 職稱]
 const career=[
-['2024/08–|2024/08–','國立勤益科技大學|National Chin-Yi University of Technology','資訊工程系 助理教授，兼研究發展處實習就業組組長|Assistant Professor, CSIE; Director, Internship and Employment Section','','學界|Academia'],
-['至 2024/07|Until 2024/07','財團法人資訊工業策進會|Institute for Information Industry (III)','綠色製程科技中心 組長|Section Manager, Green Process Technology Center','帶領團隊執行經濟部技術司等計畫，協助製造業改善產品品質與設備穩定。|Led teams on Ministry of Economic Affairs projects that helped manufacturers improve product quality and equipment stability.','產業研發|Industry R&D'],
-['合聘|Joint appointment','國立虎尾科技大學|National Formosa University','合聘研究員|Joint Research Fellow','','學界|Academia'],
-['2014/05 起|From 2014/05','財團法人資訊工業策進會|Institute for Information Industry (III)','中區產業中心 技術經理、資深工程師|Technical Manager and Senior Engineer, Central Taiwan Industry Center','','產業研發|Industry R&D'],
-['資策會之前|Before III','台灣大哥大|Taiwan Mobile','帳務技術處 資深工程師|Senior Engineer, Billing Technology Division','負責帳務系統的開發與維運。|Developed and maintained billing systems.','業界|Industry']];
+['國立勤益科技大學|National Chin-Yi University of Technology','資訊工程系 助理教授 兼 研究發展處 實習就業組組長|Assistant Professor, Computer Science and Information Engineering; Director, Internship and Employment Section'],
+['財團法人資訊工業策進會|Institute for Information Industry','綠色製程科技中心 組長|Section Manager, Green Process Technology Center'],
+['國立虎尾科技大學|National Formosa University','合聘研究員|Joint Research Fellow'],
+['財團法人資訊工業策進會|Institute for Information Industry','中區產業中心 資深工程師／技術經理|Senior Engineer and Technical Manager, Central Taiwan Industry Center'],
+['台灣大哥大|Taiwan Mobile','帳務技術處 資深工程師|Senior Engineer, Billing Technology Division']];
 
 /* ---------- 畫面 ---------- */
 function menu(show){$('header').classList.toggle('show',show);$('#menu').setAttribute('aria-expanded',show)}
@@ -117,16 +109,14 @@ function lists(){
  list('#projects',projects,([time,title,by,role])=>'<div class="line"><small>'+time+'</small><b>'+t(title)+'</b><span><i>'+t(by)+'</i><i>'+t(role)+'</i></span></div>','件');
  list('#patents',patents,([year,title,ids])=>'<div class="line"><small>'+year+'</small><b>'+t(title)+'</b><span>'+ids.map(n=>'<i>'+n+'</i>').join('')+'</span></div>','件')
 }
-function careers(){
- $('#career').innerHTML=career.map(([time,org,role,note,tag])=>'<li><small>'+t(time)+'</small><div><b>'+t(org)+'</b><span>'+t(role)+'</span>'+(note?'<p>'+t(note)+'</p>':'')+'</div><em class="'+(tag.startsWith('學界')?'':'work')+'">'+t(tag)+'</em></li>').join('')
-}
+function careers(){$('#career').innerHTML=career.map(([org,role])=>'<li><b>'+t(org)+'</b><span>'+t(role)+'</span></li>').join('')}
 function honors(){
  $('#medals').innerHTML=student.map(([k,y,name,prize])=>'<div>'+medal(k)+'<b>'+t(prize)+'</b><span>'+t(name)+'</span><small>'+y+'</small></div>').join('');
  $('#awards').innerHTML=awards.map(([y,name])=>'<li><small>'+y+'</small>'+t(name)+'</li>').join('')
 }
 function asks(){
  const mail=(subject,body)=>'mailto:chchen@ncut.edu.tw?subject='+encodeURIComponent(t(subject))+'&body='+encodeURIComponent(t(body));
- $('#asks').innerHTML='<a href="'+mail('想加入 ISPR Lab|Joining ISPR Lab','陳老師您好，\n\n我想了解專題或研究所的加入方式。\n\n系級：\n感興趣的方向：\n做過的作品：\n|Dear Professor Chen,\n\nI would like to learn about joining the lab.\n\nProgram and year: \nInterests: \nPast work: \n')+'">'+t('我是學生，想加入|I am a student')+'</a><a href="'+mail('產學合作洽詢|Industry collaboration','陳老師您好，\n\n我們想洽談合作。\n\n公司：\n想解決的問題：\n目前的設備或資料：\n|Dear Professor Chen,\n\nWe would like to discuss a collaboration.\n\nCompany: \nProblem to solve: \nEquipment or data available: \n')+'">'+t('我是企業，想合作|I represent a company')+'</a>'
+ $('#asks').innerHTML='<a href="'+mail('想加入 ISPR Lab|Joining ISPR Lab','陳老師您好，\n\n我想了解專題或研究所的加入方式。\n\n系級：\n感興趣的方向：\n做過的作品：\n|Dear Professor Chen,\n\nI would like to learn about joining the lab.\n\nProgram and year: \nInterests: \nPast work: \n')+'">'+t('同學加入|Join the lab')+'</a><a href="'+mail('產學合作洽詢|Industry collaboration','陳老師您好，\n\n我們想洽談合作。\n\n公司：\n想解決的問題：\n目前的設備或資料：\n|Dear Professor Chen,\n\nWe would like to discuss a collaboration.\n\nCompany: \nProblem to solve: \nEquipment or data available: \n')+'">'+t('產學合作|Industry collaboration')+'</a>'
 }
 function render(){
  document.documentElement.lang=en?'en':'zh-Hant';$('#lang').textContent=en?'繁中':'EN';all('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));

@@ -135,7 +135,7 @@ function light(){
  const p=L();lamp.position.copy(p).y+=top;lamp.lookAt(s.root.localToWorld(V(0,top,0)));spot.position.copy(lamp.position);
  orbit.scale.setScalar(R*cos(el));orbit.position.y=top+R*sin(el);arc.rotation.y=az-PI/2;
  U.L.value.set(p.x,-p.z,p.y);
- const [v,bg]=contrast(U.L.value);vis=v;why=vis>.5?'刮痕浮現，模型框出位置|Scratch revealed and located':bg>.75?'反光蓋住表面，看不到刮痕|Glare hides the scratch':'反光移開中，刮痕還不明顯|Glare is moving away';drawMon()
+ const [v,bg]=contrast(U.L.value);vis=v;why=vis>.5?'刮痕清楚，已標出位置|Scratch located':bg>.75?'表面反光，看不到刮痕|Glare hides the scratch':'刮痕還不明顯|Scratch still faint';drawMon()
 }
 function drawMon(){
  const {g,W,H}=mon,k=W/3.3,c=U.sc.value;g.clearRect(0,0,W,H);g.fillStyle='#04152ae0';g.fillRect(0,H-58,W,58);
@@ -155,7 +155,7 @@ s.tags.push({at:()=>lamp.position.clone().add(V(0,.55,0)),text:'拖動燈具|Dra
 s.tick=(dt,time,on)=>{const k=min(1,dt*(s.auto?1.9:12)),d=((goAz-az+PI)%TAU+TAU)%TAU-PI;if(abs(d)+abs(goEl-el)>.0008){az+=d*k;el=lerp(el,goEl,k);light()}const e=s.root.worldToLocal(camera.position.clone());eyePart.value.set(e.x,-e.z,e.y-top);spot.visible=on};
 s.enter=()=>{if(s.auto){clock=0;az=goAz;el=goEl=1.38;light()}};s.now=()=>why;s.stay=14;
 s.refresh=drawMon;
-s.ui={title:'打光讓刮痕現形|Lighting that reveals a scratch',text:'鋁材會反光。燈在正上方時，相機只看到一片白；燈光壓低到側面，平整的表面把光反射到鏡頭外，只剩刮痕發亮。實驗室研究的是，表面有反光和擠型紋路時，怎麼讓模型照樣找到瑕疵。|Aluminum glares. Lit from above, the camera sees only white. With low side light the flat surface reflects away from the lens and only the scratch stays bright. Our research looks at finding defects even when glare and extrusion lines get in the way.',
+s.ui={title:'表面刮痕檢測|Surface scratch inspection',text:'調整燈的方向與高度，觀察鋁材表面的反光與刮痕。燈光從側面照射時反光減少，刮痕較明顯。|Change the direction and height of the lamp to see how glare and scratches appear on aluminum. Light from a low angle reduces glare and makes the scratch easier to see.',
  build(ui){ui.range('燈的方向|Lamp direction',0,360,()=>((az*180/PI)%360+360)%360,v=>goAz=v*PI/180,'°');ui.range('燈的高度|Lamp height',12,81,()=>el*180/PI,v=>goEl=v*PI/180,'°');ui.meter('刮痕可見度|Scratch visibility',()=>vis,()=>Math.round(vis*100)+'%')}};
 s.reset()
 }
@@ -237,7 +237,7 @@ s.tick=(dt,time,on)=>{
  tick+=dt;if(tick>.05){tick=0;trace.push(watt);trace.shift();if(on||(idle=!idle))draw()}
 };
 s.refresh=draw;
-s.ui={title:'從用電看出負載變化|Reading load from power',text:'三塊零件外觀一樣，其中一塊比較重。手臂抬起它時，用電明顯比較高，不必秤重也分得出來。看用電曲線，就知道機台正在做什麼、負載有沒有改變。|All three parts look alike, but one is heavier. The arm draws clearly more power when lifting it, so no scale is needed. The power curve shows what a machine is doing and whether its load has changed.',
+s.ui={title:'用電負載辨識|Load recognition from power use',text:'三塊零件外觀相同，其中一塊較重。手臂抬起較重的零件時，用電較高，可由用電曲線判斷負載。|The three parts look the same but one is heavier. The arm uses more power when lifting it, so the load can be read from the power curve.',
  build(ui){const r=ui.row();['A','B','C'].forEach((c,i)=>r.button(c,()=>{if(held)return say(s,'先放下手上的零件。|Put down the current part first.');act(parts[i].slot)}));r.button('退料盤|Tray',()=>{if(held||inSlot(3))act(3);else{tx=slots[3].x;tz=slots[3].z}});
  ui.button(()=>jobs.length?'動作中|Working':held?'放下|Put down':'夾取|Pick up',()=>{const q=slots.findIndex(q=>hypot(q.x-tx,q.z-tz)<.3);act(q<0?under():q)})}};
 s.reset()
@@ -281,7 +281,7 @@ s.reset=()=>{bad=(bad+1+Math.floor(Math.random()*2))%3;crest=3;cable();analyse()
 // 演示：感測器依序停在三顆軸承旁；遇到損壞的那顆時改變轉速，讓頻譜峰值跟著移動
 let stop=0,rest=0;const byBearing=()=>bx.findIndex(q=>abs(px-q)<.2);
 s.show=dt=>{want=bx[stop];if(abs(px-want)>.05)return;rest+=dt;if(stop===bad)rpm=lerp(rpm,rest<2.5?1200:rest<5?1700:rest<7.5?800:1200,min(1,dt*2.6));if(rest>(stop===bad?9:2.6)){rest=0;rpm=1200;stop++;if(stop>2){stop=0;s.reset()}}};
-s.now=()=>{const i=byBearing();if(i<0)return '感測器沿著底座移動|Sensor moving along the base';return i===bad?'軸承 '+(i+1)+'：規律的尖峰，頻譜峰值 '+Math.round(peak)+' Hz|Bearing '+(i+1)+': regular spikes, spectral peak at '+Math.round(peak)+' Hz':'軸承 '+(i+1)+'：訊號平穩|Bearing '+(i+1)+': steady signal'};s.stay=24;
+s.now=()=>{const i=byBearing();if(i<0)return '感測器沿著底座移動|Sensor moving along the base';return i===bad?'軸承 '+(i+1)+'：異常，頻譜峰值 '+Math.round(peak)+' Hz|Bearing '+(i+1)+': fault, spectral peak at '+Math.round(peak)+' Hz':'軸承 '+(i+1)+'：正常|Bearing '+(i+1)+': normal'};s.stay=24;
 s.handles.push({mesh:proxy(probe,new T.SphereGeometry(.55,12,10),0,.3,0),spot:()=>probe.position.clone().add(V(0,.3,0)),move(){const p=localRay(s),k=(.62-p.o.z)/p.d.z;want=clamp(p.o.x+p.d.x*k,-1.4,2.35)}});
 blocks.forEach((q,i)=>s.handles.push({mesh:proxy(q,new T.BoxGeometry(.75,1.5,1.1),0,1.3,-.1),tap(){want=bx[i]}}));
 bx.forEach((x,i)=>s.tags.push({at:()=>V(x,2.05,-.1),text:'軸承 '+(i+1)+'|Bearing '+(i+1),cls:()=>i===bad&&near()>.45?'alert':'plain',show:()=>true}));
@@ -294,9 +294,9 @@ s.tick=(dt,time,on)=>{
  if(sound){const q=rpm/1200,now=sound.ctx.currentTime;sound.hum.n.playbackRate.setTargetAtTime(q,now,.05);sound.hit.n.playbackRate.setTargetAtTime(q,now,.05);sound.hit.v.gain.setTargetAtTime(.55*a,now,.04)}
 };
 s.refresh=analyse;
-s.ui={title:'用振動找出軸承異常|Locating a bearing fault by vibration',text:'軸承缺損每被滾過一次就敲擊一次，波形會出現規律的尖峰，包絡頻譜也冒出一根峰值。轉速改變，峰值跟著移動，這就是分辨故障與背景雜訊的線索。|Each time a rolling element passes the damage it strikes once, giving regular spikes and a clear peak in the envelope spectrum. The peak moves with speed, which is how a fault can be told apart from background noise.',
+s.ui={title:'軸承異常偵測|Bearing fault detection',text:'移動感測器量測三顆軸承的振動。異常的軸承會出現規律的尖峰，頻譜上也有對應的峰值，位置隨轉速改變。|Move the sensor to measure three bearings. The faulty one shows regular spikes and a matching peak in the spectrum, which shifts with motor speed.',
  build(ui){ui.range('感測器位置|Sensor position',-1.4,2.35,()=>want,v=>want=v,'',.05,()=>{const i=bx.findIndex(q=>abs(px-q)<.34);return i<0?'':t('軸承 '+(i+1)+'|Bearing '+(i+1))});ui.range('馬達轉速|Motor speed',600,1800,()=>rpm,v=>rpm=v,' rpm',50);
- ui.meter('衝擊指數（峰值÷有效值）|Crest factor (peak ÷ RMS)',()=>clamp((crest-1.8)/4.2),()=>crest.toFixed(1));ui.button(()=>sound?'關閉聲音|Sound off':'聽聽振動的聲音|Listen to the vibration',hear,'link plainly')}};
+ ui.meter('波峰因數|Crest factor',()=>clamp((crest-1.8)/4.2),()=>crest.toFixed(1));ui.button(()=>sound?'關閉聲音|Sound off':'播放聲音|Play sound',hear,'link plainly')}};
 s.reset()
 }
 
@@ -327,13 +327,13 @@ function cut(){net=!net;count0()}
 function place(w){if(where!==w){where=w;count0()}}
 // 演示：雲端判斷 → 斷線漏檢 → 模型移到邊緣 → 恢復連線
 let show=0;s.show=dt=>{show=(show+dt)%31;const n=show<8||show>=25,w=show>=15&&show<28?'edge':'cloud';if(n!==net)cut();if(w!==where)place(w)};s.stay=31;
-s.now=()=>where==='edge'?(net?'模型在產線旁，即時判斷|Model beside the line, instant results':'斷線了，模型就在旁邊，照樣攔下瑕疵|Offline, and the model on site still catches defects'):!net?'斷線，照片傳不出去，瑕疵品漏掉|Offline: photos cannot be sent and defects slip through':(pushX-camX)/speed<1?'產線太快，雲端的結果來不及|Line too fast, the cloud answers too late':'照片傳到雲端，等結果回來再推出瑕疵|Photos go to the cloud, then defects are pushed out';
+s.now=()=>where==='edge'?(net?'邊緣裝置即時判斷|Edge device responds at once':'已斷線，邊緣裝置持續判斷|Offline, edge device keeps working'):!net?'已斷線，瑕疵品漏檢|Offline, defects missed':(pushX-camX)/speed<1?'產線過快，雲端結果來不及回傳|Line too fast for the cloud':'影像上傳雲端判斷|Images judged in the cloud';
 s.reset=()=>{net=true;where='cloud';speed=1;caught=missed=0;count=1;items.forEach((o,i)=>spawn(o,-3-i*1.15+5));cubeAt.copy(cloudAt)};
 s.enter=()=>{if(s.auto){show=0;net=true;where='cloud';count0()}};
 s.handles.push({mesh:proxy(cube,new T.SphereGeometry(.6,12,10)),spot:()=>cubeAt,down(){drag=true},move(){
  // 沿著雲端到邊緣裝置的方向拖動，深度依畫面位置自動內插
  const a=toScreen(s,cloudAt),b=toScreen(s,edgeAt),X=(ndc.x+1)/2*W,Y=(1-ndc.y)/2*H,k=clamp(((X-a.x)*(b.x-a.x)+(Y-a.y)*(b.y-a.y))/((b.x-a.x)**2+(b.y-a.y)**2)),p=cloudAt.clone().lerp(edgeAt,k),r=localRay(s),n=s.root.worldToLocal(camera.position.clone()).sub(p).normalize(),d=p.clone().sub(r.o).dot(n)/r.d.dot(n);cubeAt.copy(r.o).addScaledVector(r.d,d)},
- up(){drag=null;const a=toScreen(s,cloudAt),b=toScreen(s,edgeAt),c=toScreen(s,cubeAt),de=hypot(c.x-b.x,c.y-b.y),dc=hypot(c.x-a.x,c.y-a.y);if(de<W*.13)place('edge');else if(dc<W*.13)place('cloud');else say(s,'把方塊放到邊緣裝置或雲端的發光框上。|Drop the cube on a glowing frame.')}},
+ up(){drag=null;const a=toScreen(s,cloudAt),b=toScreen(s,edgeAt),c=toScreen(s,cubeAt),de=hypot(c.x-b.x,c.y-b.y),dc=hypot(c.x-a.x,c.y-a.y);if(de<W*.13)place('edge');else if(dc<W*.13)place('cloud');else say(s,'請放到雲端或邊緣裝置上。|Drop it on the cloud or the edge device.')}},
  {mesh:proxy(s.root,new T.SphereGeometry(.5,12,10),mid.x,mid.y,mid.z),spot:()=>mid,tap:cut});
 s.tags.push({at:()=>cloudAt.clone().add(V(.25,.5,0)),text:'雲端|Cloud',cls:'plain',show:()=>true},{at:()=>V(edgeAt.x,where==='edge'?2.35:1.78,edgeAt.z),text:'邊緣裝置|Edge device',cls:'plain',show:()=>true},
  {at:()=>mid.clone().add(V(0,.3,0)),text:()=>net?'連線中|Online':'已斷線|Offline',cls:()=>net?'plain':'alert',show:()=>true},{at:()=>cubeAt.clone().add(V(0,.42,0)),text:'拖動模型方塊|Drag the model',show:()=>!s.touched&&where==='cloud'},
@@ -357,7 +357,7 @@ s.tick=(dt,time,on)=>{
  padE.scale.setScalar(!net&&where==='cloud'?1+.16*sin(time*6):1);
  for(const p of packets){p.m.visible=p.on;if(!p.on)continue;p.k+=dt/(p.cloud?.95:.32);if(p.cloud){if(!p.ok&&p.k>.21){p.m.position.copy(curve.getPoint(.42));p.m.position.y-=(p.k-.21)*3;p.m.material.color.set('#ff7a5c');if(p.k>.8)p.on=false}else{p.m.material.color.set(p.k<.5?'#fff':p.o.bad?'#ff9a6b':'#8af5bf');p.m.position.copy(curve.getPoint(p.k<.5?p.k*2:2-p.k*2));if(p.k>=1)p.on=false}}else{p.m.material.color.set(p.o.bad?'#ff9a6b':'#8af5bf');p.m.position.copy(lensAt).lerp(edgeAt,p.k<.5?p.k*2:1);if(p.k>=.5)p.m.position.lerp(V(pushX,by+.35,bz-.8),p.k*2-1);if(p.k>=1)p.on=false}}
 };
-s.ui={title:'斷線也不停的產線檢測|Inspection that keeps running offline',text:'有裂痕的晶片會被推進紅盒。模型放在雲端時，每張照片都要傳上去等結果，網路一斷就漏檢。把模型移到產線旁的邊緣裝置，不必等網路來回，斷線也照常判斷。|Cracked chips are pushed into the red bin. With the model in the cloud, every photo travels there and back, and an outage lets defects through. Moving the model to an edge device beside the line removes the round trip and keeps inspection running offline.',
+s.ui={title:'邊雲協同檢測|Edge–cloud inspection',text:'比較模型放在雲端與邊緣裝置的差別。放在雲端時需要上傳影像，斷線會漏檢；放在邊緣裝置時，斷線仍可判斷。|Compare running the model in the cloud and on an edge device. The cloud needs every image uploaded, so an outage causes missed defects. The edge device keeps working offline.',
  build(ui){const r=ui.row();r.button(()=>net?'拔掉網路|Unplug network':'接回網路|Reconnect',cut);r.button(()=>where==='cloud'?'模型移到邊緣|Model to edge':'模型移到雲端|Model to cloud',()=>place(where==='cloud'?'edge':'cloud'));
  ui.range('產線速度|Line speed',.5,2.6,()=>speed,v=>speed=v,'',.1,()=>speed.toFixed(1)+' ×');ui.stat(()=>t('目前設定下：攔下 '+caught+' 個，漏掉 '+missed+' 個|With this setup: '+caught+' caught, '+missed+' missed'))}};
 s.reset()
@@ -428,11 +428,11 @@ function builder(root){
 function panel(){
  lives=[];task.textContent='';const s=stations[active],nav=$('#stations');
  nav.replaceChildren(...names.map((n,i)=>{const b=el('button','',t(n));b.setAttribute('aria-pressed',i===active);b.style.setProperty('--tone',tones[i]);b.onclick=()=>{tour=-1;travel(i)};return b}));
- markers.forEach((b,i)=>b.textContent=t(names[i]));$('#back').hidden=!s;$('#back').textContent=t('← 全景|← Overview');$('#where').textContent=s?t(names[active]):t('互動展示|Interactive demos');
+ markers.forEach((b,i)=>b.textContent=t(names[i]));$('#back').hidden=!s;$('#back').textContent=t('← 全景|← Overview');$('#where').textContent=s?t(names[active]):'';
  $('#expand').setAttribute('aria-label',t(section.classList.contains('full')?'離開全畫面|Exit full view':'全畫面|Full view'));$('#turn').setAttribute('aria-label',t(s?'重設視角|Reset view':'旋轉地圖|Rotate map'));
  const ui=builder(task),h=x=>task.append(el('h2','',t(x))),p=(x,c)=>task.append(el('p',c,t(x)));
- if(!s){h('動手試試，看 AI 怎麼判斷|Try it and see how AI decides');p('四個研究主題，四座會動的展示。點一座走近看，也可以直接伸手拖動裡面的燈具、手臂和感測器。|Four research topics, four working exhibits. Tap one for a closer look, and feel free to drag the lamp, the arm or the sensor yourself.');
- ui.button('開始自動導覽|Start the guided tour',()=>{tour=0;tourT=0;travel(0)},'action');p('拖曳可以轉動實驗室。點地板或按方向鍵，小車會跟著跑。|Drag to turn the lab. Tap the floor or use the arrow keys to drive the rover.','small');return}
+ if(!s){h('互動展示|Interactive Demos');p('點選主題觀看展示，可拖動燈具、手臂與感測器。|Select a topic to view its demo. The lamp, arm and sensor can be dragged.');
+ ui.button('自動導覽|Guided tour',()=>{tour=0;tourT=0;travel(0)},'action');p('拖曳可轉動視角，點地板可移動小車。|Drag to rotate the view. Tap the floor to move the rover.','small');return}
  h(s.ui.title);const now=el('p','now');task.append(now);lives.push(()=>{const x=t(s.msgT>0?s.msg:s.now());if(now.textContent!==x)now.textContent=x});p(s.ui.text);s.ui.build(ui);
  const r=ui.row();r.button(()=>s.auto?'暫停演示|Pause demo':'繼續演示|Resume demo',()=>{if(s.auto){hands(s);s.paused=true}else{s.auto=true;s.paused=false}},'plainly');r.button('下一個展示|Next demo',()=>{tour=-1;travel((active+1)%4)},'plainly');lives.forEach(f=>f())
 }
