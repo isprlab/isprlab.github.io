@@ -4,12 +4,13 @@ let en=false;
 const t=s=>s.split('|')[+en]||s.split('|')[0];
 
 /* ---------- 內容 ---------- */
-// 四大領域：[圖片, 中文, 英文, 介紹段落]
+// 研究領域：[圖片, 中文, 英文, 介紹段落]
 const topics=[
 ['traffic','影像處理與辨識','Computer Vision',['以深度學習進行物件偵測、計數、分級與瑕疵檢測，處理目標微小、互相遮擋、背景複雜或表面反光的影像。|Object detection, counting, grading and defect inspection with deep learning, for images with tiny or overlapping targets, complex backgrounds or reflective surfaces.']],
 ['plant','智慧製造','Smart Manufacturing',['結合機器視覺與設備監測，進行產品表面瑕疵檢測、機台狀態辨識與製程監控，並提供數位雙生所需的即時資料。|Machine vision and equipment monitoring for surface inspection, machine state recognition and process monitoring, with live data for digital twins.']],
 ['signal','訊號處理與預測','Signal Processing',['分析振動、電力與熱影像等訊號，以時間序列與頻率特徵偵測設備異常，並研究故障資料不足時的診斷方法。|Fault detection from vibration, power and thermal signals using time series and frequency features, including diagnosis with few fault samples.']],
-['iot','物聯網與機電整合','IoT & Mechatronics',['整合現場感測、設備連線與雲端看板，彙整機台狀態、報工與派工資訊，並研究邊緣與雲端的運算配置。|Integration of sensors, connected equipment and cloud dashboards for machine status, production reporting and dispatch, and how to divide computing between edge and cloud.']]];
+['edge','邊雲協同','Edge–Cloud Computing',['依網路狀況與運算資源，分配模型在邊緣裝置與雲端的推論工作，讓系統在網路不穩時仍可運作。|Dividing model inference between edge devices and the cloud according to network conditions and computing resources, so that systems keep running on unstable networks.']],
+['iot','物聯網與機電整合','IoT & Mechatronics',['整合現場感測、設備連線與雲端看板，彙整機台狀態、報工與派工資訊。|Integration of sensors, connected equipment and cloud dashboards for machine status, production reporting and dispatch.']]];
 
 // 首頁手臂的四個模式（robot.js 使用）
 const investigations=['影像辨識|Computer Vision','智慧製造|Smart Manufacturing','訊號處理|Signal Processing','邊雲協同|Edge–Cloud Computing'];
@@ -74,11 +75,10 @@ const medal=k=>'<svg class="medal '+k+'" viewBox="0 0 64 76" aria-hidden="true">
 
 // 經歷：[單位, 職稱]
 const career=[
-['國立勤益科技大學|National Chin-Yi University of Technology','資訊工程系 助理教授 兼 研究發展處 實習就業組組長|Assistant Professor, Computer Science and Information Engineering; Director, Internship and Employment Section'],
-['財團法人資訊工業策進會|Institute for Information Industry','綠色製程科技中心 組長|Section Manager, Green Process Technology Center'],
+['國立勤益科技大學|National Chin-Yi University of Technology','助理教授 兼 組長|Assistant Professor and Section Director'],
+['資訊工業策進會|Institute for Information Industry','組長、技術經理、資深工程師|Section Manager, Technical Manager, Senior Engineer'],
 ['國立虎尾科技大學|National Formosa University','合聘研究員|Joint Research Fellow'],
-['財團法人資訊工業策進會|Institute for Information Industry','中區產業中心 資深工程師／技術經理|Senior Engineer and Technical Manager, Central Taiwan Industry Center'],
-['台灣大哥大|Taiwan Mobile','帳務技術處 資深工程師|Senior Engineer, Billing Technology Division']];
+['台灣大哥大|Taiwan Mobile','資深工程師|Senior Engineer']];
 
 /* ---------- 畫面 ---------- */
 function menu(show){$('header').classList.toggle('show',show);$('#menu').setAttribute('aria-expanded',show)}
