@@ -1,5 +1,5 @@
 'use strict';
-/* ISPR Lab 3D：四個研究主題的 3D 展示。平常自動演示，訪客一動手就交給他操作，停手 15 秒後恢復演示。
+/* 互動展示：四個研究主題。平常自動演示，訪客一動手就交給他操作，停手 15 秒後恢復演示。
    three.min.js（three.js r187 精簡版）會在接近這個區塊時才載入；不支援 WebGL 時顯示靜態圖 lab.jpg。
    畫面上的光線、用電、振動與網路延遲都是即時計算的模擬，不是實測資料。 */
 (()=>{
@@ -7,7 +7,7 @@ const load=src=>new Promise((ok,no)=>{const s=document.createElement('script');s
 let queued=-1;
 window.enterStation=i=>{queued=i;$('#quest').scrollIntoView({block:'start'})};
 function webgl(){try{const c=document.createElement('canvas');return !!c.getContext('webgl2')}catch(e){return false}}
-function classic(){$('#world').classList.add('still');$('#world .hud').remove();$('#task').innerHTML='<h2>'+t('3D 實驗室|3D Lab')+'</h2><p>'+t('這個瀏覽器無法顯示 3D 內容，請改用新版的 Chrome、Safari 或 Edge。|This browser cannot show 3D content. Please use a recent version of Chrome, Safari or Edge.')+'</p>';window.enterStation=i=>field(i)}
+function classic(){$('#world').classList.add('still');$('#world .hud').remove();$('#task').innerHTML='<h2>'+t('互動展示|Interactive demos')+'</h2><p>'+t('這個瀏覽器無法顯示互動展示，請改用新版的 Chrome、Safari 或 Edge。|This browser cannot show the interactive demos. Please use a recent version of Chrome, Safari or Edge.')+'</p>';window.enterStation=()=>$('#quest').scrollIntoView()}
 const near=new IntersectionObserver(async([e])=>{
  if(!e.isIntersecting)return;near.disconnect();
  if(!webgl())return classic();
@@ -227,7 +227,7 @@ const grab=proxy(wrist,new T.SphereGeometry(.72,12,10),0,-.45,0),h={mesh:grab,sp
 s.handles.push(h);
 slots.forEach((q,k)=>s.handles.push({mesh:proxy(s.root,new T.CylinderGeometry(.56,.56,.75,12),q.x,.5,q.z),tap(){tx=q.x;tz=q.z;act(k)}}));
 ['A','B','C'].forEach((c,i)=>s.tags.push({at:()=>parts[i].g.position.clone().add(V(0,held===parts[i]?.05:.62,held===parts[i]?.55:0)),text:()=>parts[i].watt?c+' '+Math.round(parts[i].watt)+' W':c,cls:()=>parts[i].watt&&i===heavy?'alert':parts[i].watt?'plain':'letter',show:()=>true}));
-s.tags.push({at:()=>V(slots[3].x,.25,slots[3].z+.75),text:'退料盤|Reject tray',cls:'plain below',show:()=>true},{at:()=>V(x,y+.4,z),text:'抓住夾爪拖動|Drag the gripper',show:()=>!s.touched});
+s.tags.push({at:()=>V(slots[3].x,.25,slots[3].z+.75),text:'退料盤|Reject tray',cls:'plain below',show:()=>true},{at:()=>V(x,y+.85,z),text:'抓住夾爪拖動|Drag the gripper',show:()=>!s.touched});
 let idle=0;
 s.tick=(dt,time,on)=>{
  const ox=x,oy=y,oz=z;
@@ -237,7 +237,7 @@ s.tick=(dt,time,on)=>{
  tick+=dt;if(tick>.05){tick=0;trace.push(watt);trace.shift();if(on||(idle=!idle))draw()}
 };
 s.refresh=draw;
-s.ui={title:'從用電看出負載變化|Reading load from power',text:'三塊零件外觀一樣，其中一塊比較重。手臂抬起它時，用電明顯比較高，不必秤重也分得出來。同樣的想法也用在錫膏印刷機：看用電曲線，就知道機台正在做什麼。|All three parts look alike, but one is heavier. The arm draws clearly more power when lifting it, so no scale is needed. We apply the same idea to solder paste printers, where the power curve shows what the machine is doing.',
+s.ui={title:'從用電看出負載變化|Reading load from power',text:'三塊零件外觀一樣，其中一塊比較重。手臂抬起它時，用電明顯比較高，不必秤重也分得出來。看用電曲線，就知道機台正在做什麼、負載有沒有改變。|All three parts look alike, but one is heavier. The arm draws clearly more power when lifting it, so no scale is needed. The power curve shows what a machine is doing and whether its load has changed.',
  build(ui){const r=ui.row();['A','B','C'].forEach((c,i)=>r.button(c,()=>{if(held)return say(s,'先放下手上的零件。|Put down the current part first.');act(parts[i].slot)}));r.button('退料盤|Tray',()=>{if(held||inSlot(3))act(3);else{tx=slots[3].x;tz=slots[3].z}});
  ui.button(()=>jobs.length?'動作中|Working':held?'放下|Put down':'夾取|Pick up',()=>{const q=slots.findIndex(q=>hypot(q.x-tx,q.z-tz)<.3);act(q<0?under():q)})}};
 s.reset()
@@ -428,13 +428,13 @@ function builder(root){
 function panel(){
  lives=[];task.textContent='';const s=stations[active],nav=$('#stations');
  nav.replaceChildren(...names.map((n,i)=>{const b=el('button','',t(n));b.setAttribute('aria-pressed',i===active);b.style.setProperty('--tone',tones[i]);b.onclick=()=>{tour=-1;travel(i)};return b}));
- markers.forEach((b,i)=>b.textContent=t(names[i]));$('#back').hidden=!s;$('#back').textContent=t('← 全景|← Overview');$('#where').textContent=s?t(names[active]):'ISPR Lab 3D';
+ markers.forEach((b,i)=>b.textContent=t(names[i]));$('#back').hidden=!s;$('#back').textContent=t('← 全景|← Overview');$('#where').textContent=s?t(names[active]):t('互動展示|Interactive demos');
  $('#expand').setAttribute('aria-label',t(section.classList.contains('full')?'離開全畫面|Exit full view':'全畫面|Full view'));$('#turn').setAttribute('aria-label',t(s?'重設視角|Reset view':'旋轉地圖|Rotate map'));
  const ui=builder(task),h=x=>task.append(el('h2','',t(x))),p=(x,c)=>task.append(el('p',c,t(x)));
- if(!s){h('走進 3D 實驗室|Step into the 3D lab');p('四個研究主題，四座會動的展示。點一座走近看，也可以直接伸手拖動裡面的燈具、手臂和感測器。|Four research topics, four working exhibits. Tap one for a closer look, and feel free to drag the lamp, the arm or the sensor yourself.');
+ if(!s){h('互動展示|Interactive demos');p('四個研究主題，四座會動的展示。點一座走近看，也可以直接伸手拖動裡面的燈具、手臂和感測器。|Four research topics, four working exhibits. Tap one for a closer look, and feel free to drag the lamp, the arm or the sensor yourself.');
  ui.button('開始自動導覽|Start the guided tour',()=>{tour=0;tourT=0;travel(0)},'action');p('拖曳可以轉動實驗室。點地板或按方向鍵，小車會跟著跑。|Drag to turn the lab. Tap the floor or use the arrow keys to drive the rover.','small');return}
  h(s.ui.title);const now=el('p','now');task.append(now);lives.push(()=>{const x=t(s.msgT>0?s.msg:s.now());if(now.textContent!==x)now.textContent=x});p(s.ui.text);s.ui.build(ui);
- const r=ui.row();r.button(()=>s.auto?'暫停演示|Pause demo':'繼續演示|Resume demo',()=>{if(s.auto){hands(s);s.paused=true}else{s.auto=true;s.paused=false}},'plainly');r.button('相關論文|Related paper',()=>{full(false);paperAt(featured[active])},'plainly');r.button('研究案例|Research cases',()=>{full(false);field(active)},'plainly');lives.forEach(f=>f())
+ const r=ui.row();r.button(()=>s.auto?'暫停演示|Pause demo':'繼續演示|Resume demo',()=>{if(s.auto){hands(s);s.paused=true}else{s.auto=true;s.paused=false}},'plainly');r.button('下一個展示|Next demo',()=>{tour=-1;travel((active+1)%4)},'plainly');lives.forEach(f=>f())
 }
 function travel(i){
  if(active>=0)stations[active].leave?.();active=i;stay=0;extra={az:0,el:0,zoom:1};canvas.style.touchAction=i<0?'pan-y':'none';keys.clear();

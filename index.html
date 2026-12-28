@@ -11,7 +11,7 @@
 <link rel="stylesheet" href="style.css">
 </head><body><div id="home"><header>
 <a href="#home" class="brand" aria-label="ISPR Lab Home"><svg viewBox="0 0 51 40" fill="none" stroke="currentColor" stroke-width="4.7" stroke-linecap="round"><path d="M4 21v5m8-13v18M20 5v31M28 11v17M36 5v26M44 14v7"/></svg>ISPR<span>Lab</span></a>
-<nav><a href="#quest" data-t="3D 實驗室|3D Lab"></a><a href="#profile" data-t="主持人|Profile"></a><a href="#research" data-t="研究領域|Research"></a><a href="#work" data-t="研究成果|Research Output"></a><a href="#honors" data-t="獎項與榮譽|Honors"></a></nav>
+<nav><a href="#research" data-t="研究領域|Research"></a><a href="#quest" data-t="互動展示|Demos"></a><a href="#profile" data-t="主持人|Profile"></a><a href="#journals" data-t="期刊論文|Papers"></a><a href="#grants" data-t="研究計畫|Projects"></a><a href="#contests" data-t="競賽|Competitions"></a><a href="#inventions" data-t="專利|Patents"></a><a href="#honors" data-t="榮譽|Honors"></a></nav>
 <div class="controls"><button id="lang">EN</button><a class="contact" href="#contact" data-t="聯絡我們|Contact"></a><button id="menu" aria-label="Menu" aria-expanded="false"><svg width="24" height="20" viewBox="0 0 24 20" stroke="currentColor" stroke-width="2"><path d="M1 6H23M1 14H23"/></svg></button></div>
 </header>
 <div class="hero">
@@ -24,39 +24,40 @@
 <a href="#honors" class="award">
 <svg viewBox="0 0 66 60" aria-hidden="true"><defs><g id="leaf"><path d="M32 55Q-2 42 14 11" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M11 18Q11 9 23 4Q21 12 11 18M9 25Q2 19 7 11Q11 17 9 25M9 32Q1 29 1 20Q7 24 9 32M12 40Q2 38 1 30Q9 32 12 40M18 47Q8 48 5 40Q14 41 18 47M27 52Q18 57 11 49Q18 49 27 52M10 26Q10 18 20 15Q18 22 10 26M10 33Q11 25 19 23Q17 31 10 33M13 40Q12 32 19 31Q19 37 13 40M19 46Q15 40 21 37Q24 42 19 46M28 52Q20 48 25 43Q30 46 28 52"/></g></defs><use href="#leaf"/><use href="#leaf" transform="translate(66,0)scale(-1,1)"/><path d="M33 16l2.5 7 7.5.2-5.9 4.7 2 7.4-6.1-4.2-6.1 4.2 2-7.4-5.9-4.7 7.5-.2z"/></svg>
 <div><strong>2020 R&amp;D 100 Awards</strong><small>Winner</small></div>
-</a><a class="go" href="#quest"><span>▶</span> <b data-t="走進實驗室|Step into the lab"></b> <small>3D</small></a>
+</a><a class="go" href="#quest"><span>▶</span> <b data-t="看互動展示|See the demos"></b></a>
 </div>
 <div id="visual">
 <div id="modes" role="group" aria-label="Research simulations">
 <button data-mode="1">Manufacturing</button><button data-mode="0">Vision</button><button data-mode="2">Signals</button><button data-mode="3">Edge–Cloud</button></div>
-<div class="stage"><canvas id="grid" aria-hidden="true"></canvas><canvas id="machine" tabindex="0" aria-label="3D 機械手臂．拖曳或方向鍵旋轉，按 Enter 搬運零件"></canvas><canvas id="telemetry" aria-hidden="true"></canvas></div>
+<div class="stage"><canvas id="grid" aria-hidden="true"></canvas><canvas id="machine" tabindex="0" aria-label="機械手臂．拖曳或方向鍵旋轉，按 Enter 搬運零件"></canvas><canvas id="telemetry" aria-hidden="true"></canvas></div>
 <div class="tools"><button id="closer" aria-label="放大 / Zoom in">+</button><button id="farther" aria-label="縮小 / Zoom out">−</button><button id="reset" aria-label="重設視角"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button></div>
 <div class="console"><span class="hint"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(-30 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(30 12 12)"/></svg><span data-t="抓住夾爪拖動|Drag the gripper"></span></span><button id="toggle"><i></i></button><input type="range" min="0" max="1000" id="step" value="140" aria-label="動作進度 / Motion timeline"><button id="transfer">搬運零件</button></div>
 </div>
 </div><div class="labline">
 <div><small id="label"></small><div id="question"></div></div>
-<div class="paths"><button id="example"></button><button id="readPaper" data-t="相關論文 ↗|Paper ↗"></button><button id="launch" data-t="看 3D 展示 →|See it in 3D →"></button></div>
+<div class="paths"><button id="launch" data-t="看這個主題的展示 →|Open this demo →"></button></div>
 </div></div>
 <main>
 <section id="research"><div class="sectionhead"><div class="headline"><h2>Research Areas</h2><small data-t="研究領域|ISPR Lab"></small></div></div>
 <div id="gallery"></div></section>
 <section id="quest">
-<div id="world"><canvas id="lab" aria-label="3D 實驗室．數字鍵 1–4 進入站台，方向鍵移動小車或轉動視角，Esc 回地圖" tabindex="0"></canvas><div id="pins"></div><div class="hud"><button id="back" hidden></button><span id="where">ISPR Lab 3D</span><div><button id="turn" aria-label="旋轉地圖 / Rotate map"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button><button id="expand" aria-label="全畫面 / Full view"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button></div></div></div>
-<div class="mission"><div id="stations" role="group" aria-label="3D 展示 / Exhibits"></div><div id="task"></div></div>
+<div id="world"><canvas id="lab" aria-label="互動展示．數字鍵 1–4 進入站台，方向鍵移動小車或轉動視角，Esc 回地圖" tabindex="0"></canvas><div id="pins"></div><div class="hud"><button id="back" hidden></button><span id="where"></span><div><button id="turn" aria-label="旋轉地圖 / Rotate map"><svg viewBox="0 0 24 24"><path d="M4 10a8.4 8.4 0 1 1 1 7M4 4v6h6"/></svg></button><button id="expand" aria-label="全畫面 / Full view"><svg viewBox="0 0 24 24"><path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5"/></svg></button></div></div></div>
+<div class="mission"><div id="stations" role="group" aria-label="互動展示 / Demos"></div><div id="task"></div></div>
 </section>
 <section id="profile"><div class="sectiontitle"><img src="portrait.png" alt="陳承輝 Cheng-Hui Chen" width="116" height="116"><small data-t="實驗室主持人|ISPR Lab"></small><h2>Principal Investigator</h2></div><div><h3>Cheng-Hui Chen, Ph.D. <span>陳承輝</span></h3>
 <p data-t="國立勤益科技大學資訊工程系助理教授，國立中興大學資訊工程博士，獲選為中華民國斐陶斐榮譽學會榮譽會員。曾任資訊工業策進會綠色製程科技中心組長、技術經理，台灣大哥大資深工程師，以及虎尾科技大學合聘研究員。|Cheng-Hui Chen is an assistant professor of computer science and information engineering at National Chin-Yi University of Technology. He earned his Ph.D. in computer science from National Chung Hsing University and is an honorary member of the Phi Tau Phi Scholastic Honor Society. He previously led a team at the Institute for Information Industry, worked as a senior engineer at Taiwan Mobile, and held a joint research appointment at National Formosa University."></p>
 <p data-t="我和學生一起研究如何從影像、振動與電力訊號辨識設備狀態，並與企業合作，把模型帶到產線上驗證。|My students and I use images, vibration signals and power measurements to identify machine states. We work with industry partners to test our models on production lines."></p>
 </div></section>
 
-<section id="work"><div class="sectiontitle"><small data-t="研究成果|ISPR Lab"></small><h2>Publications<br>&amp; Projects</h2></div><div><div id="filters" role="group" aria-label="Research category"></div><div id="papers" aria-live="polite"></div></div></section>
-<section id="honors"><div class="sectiontitle"><small><span data-t="獎項與榮譽|ISPR Lab"></span></small><h2>Honors &amp; Awards</h2></div>
-<div><div class="distinction"><small>2020</small><h3 class="prize">R&amp;D 100 Awards</h3><p data-t="全球百大科技獎，軟體與服務類得獎|Winner, Software and Services category"></p></div><div id="moreawards"></div></div></section>
+<section id="journals"><div class="sectiontitle"><small data-t="期刊論文|ISPR Lab"></small><h2>Journal Papers</h2><p class="note" data-t="* 通訊作者|* Corresponding author"></p></div><div><div id="papers"></div></div></section>
+<section id="grants"><div class="sectiontitle"><small data-t="研究計畫|ISPR Lab"></small><h2>Research Projects</h2></div><div><div id="projects"></div></div></section>
+<section id="contests"><div class="sectiontitle"><small data-t="學生競賽|ISPR Lab"></small><h2>Competitions</h2></div><div><div id="medals" class="medals"></div></div></section>
+<section id="inventions"><div class="sectiontitle"><small data-t="專利|ISPR Lab"></small><h2>Patents</h2><p class="note" data-t="共 15 件，同一技術的各國專利合併列出。|15 in total, grouped by invention across jurisdictions."></p></div><div><div id="patents"></div></div></section>
+<section id="honors"><div class="sectiontitle"><small data-t="獎項與榮譽|ISPR Lab"></small><h2>Honors &amp; Awards</h2></div><div><div class="distinction"><small>2020</small><h3 class="prize">R&amp;D 100 Awards</h3><p data-t="全球百大科技獎，軟體與服務類得獎|Winner, Software and Services category"></p></div><ul id="awards" class="honorlist"></ul></div></section>
 <section id="contact"><div class="sectiontitle"><small>Contact</small><h2 data-t="聯絡實驗室|Contact"></h2></div>
 <div><h3><a href="mailto:chchen@ncut.edu.tw">chchen@ncut.edu.tw</a></h3><p data-t="歡迎對電腦視覺、訊號分析或智慧製造有興趣的同學來信，也歡迎企業洽談研究合作。|We welcome students interested in computer vision, signal analysis or smart manufacturing, as well as industry partners exploring joint research."></p><p data-t="國立勤益科技大學 資訊工程系 ∙ E541-A 研究室 ∙ 分機 8740|Department of Computer Science and Information Engineering, NCUT · Office E541-A · Ext. 8740"></p><div id="asks"></div></div></section>
 </main>
 <footer><span>ISPR Lab · National Chin-Yi University of Technology</span><a href="#home" data-t="回到首頁|Back to top"></a></footer>
 <dialog id="detail"><button class="dismiss" aria-label="關閉 / Close">×</button><div class="media" id="large" role="img"></div>
-<div class="caption"><small id="areaEn"></small><h2 id="areaTitle"></h2><p id="areaCopy"></p>
-<div id="cases"></div><div id="inquiry"></div></div></dialog>
-<script src="main.js"></script><script src="robot.js"></script><script src="lab3d.js"></script></body></html>
+<div class="caption"><small id="areaEn"></small><h2 id="areaTitle"></h2><div id="areaCopy"></div></div></dialog>
+<script src="main.js"></script><script src="robot.js"></script><script src="demos.js"></script></body></html>
