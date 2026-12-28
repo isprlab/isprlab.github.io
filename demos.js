@@ -431,7 +431,7 @@ function panel(){
  markers.forEach((b,i)=>b.textContent=t(names[i]));$('#back').hidden=!s;$('#back').textContent=t('← 全景|← Overview');$('#where').textContent=s?t(names[active]):t('互動展示|Interactive demos');
  $('#expand').setAttribute('aria-label',t(section.classList.contains('full')?'離開全畫面|Exit full view':'全畫面|Full view'));$('#turn').setAttribute('aria-label',t(s?'重設視角|Reset view':'旋轉地圖|Rotate map'));
  const ui=builder(task),h=x=>task.append(el('h2','',t(x))),p=(x,c)=>task.append(el('p',c,t(x)));
- if(!s){h('互動展示|Interactive demos');p('四個研究主題，四座會動的展示。點一座走近看，也可以直接伸手拖動裡面的燈具、手臂和感測器。|Four research topics, four working exhibits. Tap one for a closer look, and feel free to drag the lamp, the arm or the sensor yourself.');
+ if(!s){h('動手試試，看 AI 怎麼判斷|Try it and see how AI decides');p('四個研究主題，四座會動的展示。點一座走近看，也可以直接伸手拖動裡面的燈具、手臂和感測器。|Four research topics, four working exhibits. Tap one for a closer look, and feel free to drag the lamp, the arm or the sensor yourself.');
  ui.button('開始自動導覽|Start the guided tour',()=>{tour=0;tourT=0;travel(0)},'action');p('拖曳可以轉動實驗室。點地板或按方向鍵，小車會跟著跑。|Drag to turn the lab. Tap the floor or use the arrow keys to drive the rover.','small');return}
  h(s.ui.title);const now=el('p','now');task.append(now);lives.push(()=>{const x=t(s.msgT>0?s.msg:s.now());if(now.textContent!==x)now.textContent=x});p(s.ui.text);s.ui.build(ui);
  const r=ui.row();r.button(()=>s.auto?'暫停演示|Pause demo':'繼續演示|Resume demo',()=>{if(s.auto){hands(s);s.paused=true}else{s.auto=true;s.paused=false}},'plainly');r.button('下一個展示|Next demo',()=>{tour=-1;travel((active+1)%4)},'plainly');lives.forEach(f=>f())

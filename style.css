@@ -193,7 +193,7 @@ h1{font-size:clamp(56px,5.1vw,76px);margin:12px 0 12px -3px}.copy h2{font-size:c
 .award svg{width:34px}.award strong{font-size:1rem}.award small{font-size:.86rem}.go{margin-top:16px;padding:9px 16px;font-size:.95rem}
 #visual{min-height:clamp(380px,29vw,430px)}#modes{top:6px;gap:clamp(12px,1.7vw,26px)}#modes button{font-size:.93rem;padding:7px 0}.console{font-size:.85rem;bottom:3%}.tools button,#toggle{width:32px;height:32px}.tools svg{width:18px}#transfer{height:33px;font-size:.88rem;min-width:84px}
 .labline{padding:12px 0 15px}.labline small{font-size:.76rem;margin-bottom:2px}#question{font-size:1rem}.paths #launch{padding:5px 13px;font-size:.9rem;min-height:34px}
-section{grid-template-columns:220px minmax(0,1fr);gap:36px;padding:38px 0}section p{font-size:1rem;line-height:1.8;margin-top:10px}section small{font-size:.76rem}
+section{grid-template-columns:240px minmax(0,1fr);gap:40px;padding:38px 0}section p{font-size:1rem;line-height:1.8;margin-top:10px}section small{font-size:.76rem}
 .sectiontitle h2,#honors h2,#profile h2{font-size:1.5rem;margin:4px 0 0;line-height:1.3;letter-spacing:-.02em}.sectiontitle img{width:84px;height:84px;margin-bottom:14px}h3{font-size:1.32rem}
 #research{padding:26px 0 34px}.sectionhead{margin-bottom:14px}.headline h2{font-size:1.5rem}#gallery{gap:18px}.project strong{font-size:1.04rem}.project .en{font-size:.88rem}
 #quest{grid-template-columns:minmax(0,1.75fr) minmax(300px,1fr);margin-bottom:38px;border-radius:14px;scroll-margin-top:20px}#world{height:auto;min-height:500px}
@@ -206,3 +206,18 @@ section{grid-template-columns:220px minmax(0,1fr);gap:36px;padding:38px 0}sectio
 dialog{width:min(92vw,600px)}.caption{padding:18px 24px 14px}.caption h2{font-size:1.35rem;margin:2px 0 8px}#large img{height:min(250px,34svh);max-height:none;object-fit:cover}
 }
 @media(max-width:860px){.line{grid-template-columns:1fr;gap:2px}.line span{display:flex;gap:2px 16px;flex-wrap:wrap}}
+
+/* ---------- 關於、經歷、聯絡 ---------- */
+h4{margin:0;font-size:1.02rem;font-weight:600}h2{text-wrap:balance;word-break:keep-all;overflow-wrap:anywhere}#about p,#profile p,.ways p{text-wrap:pretty}
+#about{border:0}#about h2{line-height:1.3;margin:6px 0 0}#about p:first-child{margin-top:0}
+.invite{display:flex;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:20px;padding:16px 20px;border-radius:10px;background:#0b2b4c;color:#fff}.invite p{margin:0!important;color:#fff;font-weight:600;line-height:1.6!important}.invite a{flex:none;padding:8px 16px;border-radius:8px;background:#9fe6ff;color:#061b31;font-weight:600}.invite a:hover{background:#fff}
+#profile h4{margin:24px 0 0;padding-bottom:9px;border-bottom:1px solid var(--line)}
+#career{list-style:none;margin:0;padding:0}#career li{display:grid;grid-template-columns:136px minmax(0,1fr) auto;gap:4px 18px;padding:13px 0;border-bottom:1px solid var(--line)}
+#career small{font-size:.88rem;letter-spacing:0;text-transform:none;line-height:1.75;font-variant-numeric:tabular-nums}#career b{display:block;font-weight:600;font-size:1.04rem}#career span{display:block;line-height:1.6}#career p{margin:3px 0 0;font-size:.92rem;line-height:1.6}
+#career em{align-self:start;font-style:normal;font-size:.84rem;font-weight:600;line-height:1.4;padding:4px 10px;border-radius:6px;background:#eef2f6;color:#4b5d70}#career em.work{background:#0b2b4c;color:#fff}
+.card{margin:0}.card>div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:18px;padding:10px 0;border-bottom:1px solid var(--line)}.card>div:first-child{padding-top:0}.card dt{color:var(--sec);font-size:.94rem}.card dd{margin:0;font-weight:500}.card a{color:var(--accent)}.card a:hover{text-decoration:underline}
+.ways{display:grid;grid-template-columns:1fr 1fr;gap:18px 34px;margin-top:22px}.ways p{margin-top:4px;font-size:.96rem;line-height:1.7}
+@media(min-width:861px){#about{grid-template-columns:minmax(0,4fr) minmax(0,7fr);padding:38px 0 30px}#about h2{font-size:clamp(1.7rem,2.3vw,2.15rem);letter-spacing:-.01em}}
+@media(max-width:860px){#about h2{font-size:1.7rem;margin-bottom:16px}.invite{flex-direction:column;align-items:flex-start}#career li{grid-template-columns:1fr auto;gap:2px 12px}#career li>div{grid-column:1/-1;grid-row:2}.card>div{grid-template-columns:78px minmax(0,1fr);gap:12px}.ways{grid-template-columns:1fr}}
+@media(min-width:861px) and (max-width:1000px){nav{gap:12px!important}nav a{font-size:.86rem!important}}
+.card dd a{white-space:nowrap}

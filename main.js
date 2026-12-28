@@ -80,6 +80,13 @@ const awards=[
 ['2020','中國電機工程學會 優秀青年電機工程師獎|Chinese Institute of Electrical Engineering, Outstanding Youth Engineer Award']];
 const medal=k=>'<svg class="medal '+k+'" viewBox="0 0 64 76" aria-hidden="true"><path class="ribbon" d="M18 2h12l6 24-13 6zM46 2H34l-6 24 13 6z"/><circle cx="32" cy="48" r="24"/><circle class="ring" cx="32" cy="48" r="18.5"/>'+(k==='merit'?'<path class="mark" d="m32 36 3.6 7.6 8.3 1.1-6.1 5.8 1.5 8.3-7.3-4-7.3 4 1.5-8.3-6.1-5.8 8.3-1.1z"/>':'<text x="32" y="56.500">'+(k==='silver'?2:3)+'</text>')+'</svg>';
 
+// 經歷：[期間, 單位, 職稱, 說明, 類別]
+const career=[
+['2024/08–|2024/08–','國立勤益科技大學|National Chin-Yi University of Technology','資訊工程系 助理教授，兼研究發展處實習就業組組長|Assistant Professor, CSIE; Director, Internship and Employment Section','','學界|Academia'],
+['2014/05–2024/07','財團法人資訊工業策進會|Institute for Information Industry (III)','綠色製程科技中心 組長<br>中區產業中心 技術經理、資深工程師|Section Manager, Green Process Technology Center<br>Technical Manager and Senior Engineer, Central Taiwan Industry Center','帶領團隊執行經濟部技術司等計畫，協助製造業改善產品品質與設備穩定。|Led teams on Ministry of Economic Affairs projects that helped manufacturers improve product quality and equipment stability.','產業研發 10 年|10 years of industry R&D'],
+['合聘|Joint appointment','國立虎尾科技大學|National Formosa University','合聘研究員|Joint Research Fellow','','學界|Academia'],
+['資策會之前|Before III','台灣大哥大|Taiwan Mobile','資深工程師|Senior Engineer','負責帳務系統的開發與維運。|Developed and maintained billing systems.','業界|Industry']];
+
 /* ---------- 畫面 ---------- */
 function menu(show){$('header').classList.toggle('show',show);$('#menu').setAttribute('aria-expanded',show)}
 $('#menu').onclick=()=>menu(!$('header').classList.contains('show'));
@@ -109,6 +116,9 @@ function lists(){
  list('#projects',projects,([time,title,by,role])=>'<div class="line"><small>'+time+'</small><b>'+t(title)+'</b><span><i>'+t(by)+'</i><i>'+t(role)+'</i></span></div>','件');
  list('#patents',patents,([year,title,ids])=>'<div class="line"><small>'+year+'</small><b>'+t(title)+'</b><span>'+ids.map(n=>'<i>'+n+'</i>').join('')+'</span></div>','件')
 }
+function careers(){
+ $('#career').innerHTML=career.map(([time,org,role,note,tag])=>'<li><small>'+t(time)+'</small><div><b>'+t(org)+'</b><span>'+t(role)+'</span>'+(note?'<p>'+t(note)+'</p>':'')+'</div><em class="'+(tag.startsWith('學界')?'':'work')+'">'+t(tag)+'</em></li>').join('')
+}
 function honors(){
  $('#medals').innerHTML=student.map(([k,y,name,prize])=>'<div>'+medal(k)+'<b>'+t(prize)+'</b><span>'+t(name)+'</span><small>'+y+'</small></div>').join('');
  $('#awards').innerHTML=awards.map(([y,name])=>'<li><small>'+y+'</small>'+t(name)+'</li>').join('')
@@ -119,6 +129,6 @@ function asks(){
 }
 function render(){
  document.documentElement.lang=en?'en':'zh-Hant';$('#lang').textContent=en?'繁中':'EN';all('[data-t]').forEach(el=>el.textContent=t(el.dataset.t));
- drawGallery();lists();honors();asks();window.translateGame?.();window.updateControls?.();window.refreshMode?.()
+ drawGallery();careers();lists();honors();asks();window.translateGame?.();window.updateControls?.();window.refreshMode?.()
 }
 $('#lang').onclick=()=>{en=!en;render()};render();
