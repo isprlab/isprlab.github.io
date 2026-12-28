@@ -29,16 +29,16 @@ const captions=[
 
 // 期刊論文：[年份, 期刊, 題目, 作者]，* 為通訊作者
 const papers=[
-["2026", "Internet of Things", "MIST: A Resource-Aware Edge-Cloud Collaborative Framework for IoT-Enabled Continuous Micro-Affective Monitoring", "Cheng-Hui Chen, Zi-En Huang, Yu-Huei Cho, and Chen-Kun Tsung*"],
-["2026", "Electronics", "Power-Aware State Recognition for Digital Twins: Non-Intrusive Industrial Monitoring of Solder Paste Printers", "Chen-Kun Tsung, Cheng-Hui Chen*, and Hsiao-Yu Wang*"],
-["2026", "Sensors and Materials · Accepted", "A Selective Kernel Attention Framework for Tiny Bee Detection in Agricultural Monitoring", "Ming-Te Chen, Cheng-Hui Chen*, Yu-Min Tu, and Yi-Ying Chang"],
-["2026", "Journal of Information Science and Engineering · Accepted", "Efficient Component Counting Framework Based on Connected Component–Driven Minimum Bounding Rectangle Generation", "Chuan-Kang Liu, Wei-Jyun Wang, Shin-Yu Liu, Cheng-Hui Chen, Shao-Wei Chu, Fu-Hsing Wu, Ching-Tung Peng, Chuen-Horng Lin, Mao-Hsiang Chan, Jiunn-Lin Wu, and Ruey-Feng Chang"],
-["2025", "Mobile Networks and Applications", "An Anomaly Detection Mechanism Based on Multiscale Frequency Features for Transient Signals", "Hsiao-Yu Wang and Cheng-Hui Chen*"],
-["2025", "Electronics", "Private 5G and AIoT in Smart Agriculture: A Case Study of Black Fungus Cultivation", "Cheng-Hui Chen, Wei-Han Kuo, and Hsiao-Yu Wang*"],
-["2025", "Sensors and Materials", "Enhancing YOLOv8 by Adding Global Attention Mechanism to Identify Targets in Complex Backgrounds", "Ming-Te Chen*, Cheng-Hui Chen, Chun-Ting Lin, and Yi-Ying Chang"],
-["2023", "Sensors and Materials", "Time-series-based Equipment Failure Diagnosis Mechanism in the Context of Minority Failure Samples", "Cheng-Hui Chen, Yung-Kuan Chan*, and Shyr-Shen Yu"],
+["2026", "Internet of Things", "MIST: A Resource-Aware Edge-Cloud Collaborative Framework for IoT-Enabled Continuous Micro-Affective Monitoring", "Cheng-Hui Chen, Zi-En Huang, Yu-Huei Cho, and Chen-Kun Tsung*", "SCIE Q1 · IF 7.1"],
+["2026", "Electronics", "Power-Aware State Recognition for Digital Twins: Non-Intrusive Industrial Monitoring of Solder Paste Printers", "Chen-Kun Tsung, Cheng-Hui Chen*, and Hsiao-Yu Wang*", "SCIE Q2"],
+["2026", "Sensors and Materials · Accepted", "A Selective Kernel Attention Framework for Tiny Bee Detection in Agricultural Monitoring", "Ming-Te Chen, Cheng-Hui Chen*, Yu-Min Tu, and Yi-Ying Chang", "SCIE"],
+["2026", "Journal of Information Science and Engineering · Accepted", "Efficient Component Counting Framework Based on Connected Component–Driven Minimum Bounding Rectangle Generation", "Chuan-Kang Liu, Wei-Jyun Wang, Shin-Yu Liu, Cheng-Hui Chen, Shao-Wei Chu, Fu-Hsing Wu, Ching-Tung Peng, Chuen-Horng Lin, Mao-Hsiang Chan, Jiunn-Lin Wu, and Ruey-Feng Chang", "SCIE"],
+["2025", "Mobile Networks and Applications", "An Anomaly Detection Mechanism Based on Multiscale Frequency Features for Transient Signals", "Hsiao-Yu Wang and Cheng-Hui Chen*", "SCIE Q3"],
+["2025", "Electronics", "Private 5G and AIoT in Smart Agriculture: A Case Study of Black Fungus Cultivation", "Cheng-Hui Chen, Wei-Han Kuo, and Hsiao-Yu Wang*", "SCIE Q2"],
+["2025", "Sensors and Materials", "Enhancing YOLOv8 by Adding Global Attention Mechanism to Identify Targets in Complex Backgrounds", "Ming-Te Chen*, Cheng-Hui Chen, Chun-Ting Lin, and Yi-Ying Chang", "SCIE"],
+["2023", "Sensors and Materials", "Time-series-based Equipment Failure Diagnosis Mechanism in the Context of Minority Failure Samples", "Cheng-Hui Chen, Yung-Kuan Chan*, and Shyr-Shen Yu", "SCIE"],
 ["2023", "International Journal of Applied Science and Engineering", "An Automated Optical Shelf Welding Pre-inspection System", "Cheng-Hui Chen, Zi-Yi Lim*, Hsien-Chou Liao, Bo-Yin Cai, and Ci-Yi Lai"],
-["2022", "Applied Sciences", "Designing a Hybrid Equipment-Failure Diagnosis Mechanism under Mixed-Type Data with Limited Failure Samples", "Cheng-Hui Chen, Chen-Kun Tsung*, and Shyr-Shen Yu"]];
+["2022", "Applied Sciences", "Designing a Hybrid Equipment-Failure Diagnosis Mechanism under Mixed-Type Data with Limited Failure Samples", "Cheng-Hui Chen, Chen-Kun Tsung*, and Shyr-Shen Yu", "SCIE Q2"]];
 
 // 研究計畫：[期間, 計畫名稱, 委託單位, 角色]
 const PI='計畫主持人|Principal Investigator',CO='協同主持人|Co-Principal Investigator',SUB='分項主持人|Subproject Lead',NSTC='國科會|NSTC',MOEA='經濟部技術司|Ministry of Economic Affairs';
@@ -113,7 +113,7 @@ function list(id,items,row,unit){
  const b=box.querySelector('.more');if(b)b.onclick=()=>{if(open.has(id))open.delete(id);else open.add(id);list(id,items,row,unit);if(!open.has(id))box.closest('section').scrollIntoView({block:'start'})}
 }
 function lists(){
- list('#papers',papers,([year,journal,title,authors])=>'<article class="row"><small>'+year+' · '+journal+'</small><b lang="en">'+title+'</b><div class="authors">'+authors.replace(/Cheng-Hui Chen\*?/,'<strong>$&</strong>')+'</div></article>','篇');
+ list('#papers',papers,([year,journal,title,authors,index])=>'<article class="row"><small>'+year+' · '+journal+(index?' <em class="idx'+(index.includes('Q1')?' top':'')+'">'+index+'</em>':'')+'</small><b lang="en">'+title+'</b><div class="authors">'+authors.replace(/Cheng-Hui Chen\*?/,'<strong>$&</strong>')+'</div></article>','篇');
  list('#projects',projects,([time,title,by,role])=>'<div class="line"><small>'+time+'</small><b>'+t(title)+'</b><span><i>'+t(by)+'</i><i>'+t(role)+'</i></span></div>','件');
  list('#patents',patents,([year,title,ids])=>'<div class="line"><small>'+year+'</small><b>'+t(title)+'</b><span>'+ids.map(n=>'<i>'+n+'</i>').join('')+'</span></div>','件')
 }
