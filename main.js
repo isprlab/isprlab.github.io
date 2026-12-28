@@ -29,7 +29,7 @@ const captions=[
 
 // 期刊論文：[年份, 期刊, 題目, 作者]，* 為通訊作者
 const papers=[
-["2026", "Internet of Things", "MIST: A Resource-Aware Edge-Cloud Collaborative Framework for IoT-Enabled Continuous Micro-Affective Monitoring", "Cheng-Hui Chen, Zi-En Huang, Yu-Huei Cho, and Chen-Kun Tsung*", "SCIE Q1 · IF 7.1"],
+["2026", "Internet of Things", "MIST: A Resource-Aware Edge-Cloud Collaborative Framework for IoT-Enabled Continuous Micro-Affective Monitoring", "Cheng-Hui Chen, Zi-En Huang, Yu-Huei Cho, and Chen-Kun Tsung*", "SCIE Q1 (31/266) · IF 7.1"],
 ["2026", "Electronics", "Power-Aware State Recognition for Digital Twins: Non-Intrusive Industrial Monitoring of Solder Paste Printers", "Chen-Kun Tsung, Cheng-Hui Chen*, and Hsiao-Yu Wang*", "SCIE Q2"],
 ["2026", "Sensors and Materials · Accepted", "A Selective Kernel Attention Framework for Tiny Bee Detection in Agricultural Monitoring", "Ming-Te Chen, Cheng-Hui Chen*, Yu-Min Tu, and Yi-Ying Chang", "SCIE"],
 ["2026", "Journal of Information Science and Engineering · Accepted", "Efficient Component Counting Framework Based on Connected Component–Driven Minimum Bounding Rectangle Generation", "Chuan-Kang Liu, Wei-Jyun Wang, Shin-Yu Liu, Cheng-Hui Chen, Shao-Wei Chu, Fu-Hsing Wu, Ching-Tung Peng, Chuen-Horng Lin, Mao-Hsiang Chan, Jiunn-Lin Wu, and Ruey-Feng Chang", "SCIE"],
